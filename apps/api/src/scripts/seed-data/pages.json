@@ -1,0 +1,423 @@
+[
+  {
+    "slug": "home",
+    "menuLabel": "Home",
+    "seoTitle": "Bardahab Mining Corporation",
+    "seoDescription": "Connecting East African Gold & Mineral Resources to Global Markets.",
+    "sections": [
+      {
+        "type": "hero",
+        "headline": "Connecting East African Gold & Mineral Resources to Global Markets",
+        "intro": "Bardahab Mining Corporation is an integrated precious metals and mineral enterprise specializing in responsible gold trading, precision refining, strategic mineral procurement, and upstream resource development.",
+        "primaryCta": {
+          "label": "Explore Our Business",
+          "href": "/our-business"
+        },
+        "secondaryCta": {
+          "label": "Partner With Us",
+          "href": "/contact?area=partnership#inquiry"
+        }
+      },
+      {
+        "type": "pillars",
+        "pillars": [
+          {
+            "title": "Integrated Value Chain",
+            "body": "From local sourcing and metallurgical refining to international bullion and mineral placement.",
+            "link": {
+              "label": "Our Business",
+              "href": "/our-business"
+            }
+          },
+          {
+            "title": "Responsible & Compliant Sourcing",
+            "body": "Transparent procurement networks built on strict traceability, assay accuracy, and international compliance standards.",
+            "link": {
+              "label": "Governance",
+              "href": "/governance"
+            }
+          },
+          {
+            "title": "Strategic Growth",
+            "body": "Expanding into upstream geological exploration to unlock long-term mineral value across the region.",
+            "link": {
+              "label": "Operations & Projects",
+              "href": "/operations"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "about",
+    "menuLabel": "About Us",
+    "seoTitle": "About Us",
+    "seoDescription": "Bardahab Mining Corporation is a premier gold and mineral enterprise bridging regional producers with international institutional markets.",
+    "sections": [
+      {
+        "type": "richText",
+        "heading": "Who We Are",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "Bardahab Mining Corporation is a premier gold and mineral enterprise bridging regional producers with international institutional markets. Built on operational discipline, market transparency, and deep local expertise, we transform raw mineral wealth into globally competitive commodities."
+          }
+        ]
+      },
+      {
+        "type": "twoColumn",
+        "left": {
+          "heading": "Our Mission",
+          "body": "To build a transparent, efficient, and responsible precious metals and mineral supply chain that delivers consistent value to local producers, international off-takers, and strategic partners."
+        },
+        "right": {
+          "heading": "Our Vision",
+          "body": "To become a leading East African mining and refining corporation recognized for institutional integrity, technical excellence, and sustainable resource development."
+        }
+      },
+      {
+        "type": "valueList",
+        "heading": "Core Values",
+        "values": [
+          {
+            "title": "Integrity",
+            "body": "Conducting business with honesty and transparency."
+          },
+          {
+            "title": "Professionalism",
+            "body": "Maintaining high standards in commercial and operational activities."
+          },
+          {
+            "title": "Accountability",
+            "body": "Taking responsibility for business decisions and commitments."
+          },
+          {
+            "title": "Partnership",
+            "body": "Building lasting relationships with suppliers, customers and business partners."
+          },
+          {
+            "title": "Responsible Development",
+            "body": "Supporting responsible approaches to mineral resource development."
+          },
+          {
+            "title": "Growth",
+            "body": "Pursuing long-term commercial and operational development."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "our-business",
+    "menuLabel": "Our Business",
+    "seoTitle": "Our Business",
+    "seoDescription": "Three complementary divisions capturing value across the precious metals and mineral supply chain.",
+    "sections": [
+      {
+        "type": "richText",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "We operate across three complementary divisions designed to capture value across the precious metals and mineral supply chain:"
+          }
+        ]
+      },
+      {
+        "type": "division",
+        "divisions": [
+          {
+            "slug": "gold",
+            "title": "Gold Trading & Refining",
+            "body": "We manage the end-to-end precious metals value chain, encompassing responsible local procurement, smelting, assaying, and precision refining. By transforming raw and dor\u00e9 gold into high-purity bullion, we ensure a transparent, compliant supply chain serving both domestic institutions and international bullion markets.",
+            "inquiryArea": "gold-supply"
+          },
+          {
+            "slug": "minerals",
+            "title": "Mineral Trading & Procurement",
+            "body": "We specialize in the strategic acquisition, aggregation, quality grading, and commercial distribution of industrial and strategic minerals. Through disciplined sourcing networks and streamlined export logistics, we connect regional mineral producers directly with global industrial off-takers.",
+            "inquiryArea": "offtake"
+          },
+          {
+            "slug": "mining-development",
+            "title": "Mining Development",
+            "body": "Bardahab aims to pursue opportunities in mineral exploration, geological assessment and mining project development. We are expanding our upstream footprint through targeted geological assessments, concession acquisition, and preliminary resource evaluation, advancing early-stage prospects toward bankable feasibility and future production.",
+            "note": "In development",
+            "inquiryArea": "partnership"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "minerals",
+    "menuLabel": "Mineral Portfolio",
+    "seoTitle": "Mineral Portfolio & Strategic Commodities",
+    "seoDescription": "Precious metals, base and energy-transition metals, industrial minerals, and gemstones sourced across the Horn of Africa.",
+    "sections": [
+      {
+        "type": "richText",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "Beyond precious metals, Bardahab Mining Corporation sources, grades, and trades high-demand industrial, energy-transition, and specialty minerals across East Africa and the Horn of Africa."
+          }
+        ]
+      },
+      {
+        "type": "commodityList",
+        "commodities": [
+          {
+            "slug": "precious-metals",
+            "category": "Precious Metals",
+            "specifications": "Raw alluvial and hard-rock gold and silver, smelted dor\u00e9 bars, and refined investment-grade bullion assayed to international purity standards.",
+            "order": 1,
+            "visible": true
+          },
+          {
+            "slug": "base-energy-transition-metals",
+            "category": "Base & Energy-Transition Metals",
+            "specifications": "Copper ore and concentrates (including oxide and sulfide mineralization), lithium-bearing pegmatites (spodumene/lepidolite), tin (cassiterite), and tantalum-niobium (coltan).",
+            "order": 2,
+            "visible": true
+          },
+          {
+            "slug": "industrial-minerals",
+            "category": "Industrial Minerals",
+            "specifications": "High-purity quartz, feldspar, gypsum, and heavy mineral sands graded for international manufacturing and construction supply chains.",
+            "order": 3,
+            "visible": true
+          },
+          {
+            "slug": "gemstones-specialty-minerals",
+            "category": "Gemstones & Specialty Minerals",
+            "specifications": "Rough emeralds, sapphires, tourmaline, aquamarine, and opal sourced through verified regional networks for international lapidary markets.",
+            "order": 4,
+            "visible": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "operations",
+    "menuLabel": "Operations & Projects",
+    "seoTitle": "Operations & Projects",
+    "seoDescription": "Regional sourcing, processing and export logistics, and an upstream exploration pipeline in development.",
+    "sections": [
+      {
+        "type": "richText",
+        "heading": "Regional Sourcing & Aggregation Network",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "Bardahab Mining Corporation maintains active procurement channels working directly with artisanal, small-scale, and commercial miners. Our regional collection points ensure fair, transparent valuation based on verified assay results, providing miners with reliable market access while securing consistent supply volumes."
+          }
+        ]
+      },
+      {
+        "type": "richText",
+        "heading": "Processing, Assaying & Export Logistics",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "Our downstream operations focus on quality verification, smelting, and refining preparation. Batches undergo documentation, purity testing, and regulatory clearance to meet the compliance and delivery requirements of international refineries and industrial buyers."
+          }
+        ]
+      },
+      {
+        "type": "initiativeList",
+        "heading": "Upstream Exploration Pipeline",
+        "label": "In Development",
+        "initiatives": [
+          {
+            "title": "Concession Assessment",
+            "body": "Evaluating prospective mineral belts and securing strategic exploration licenses."
+          },
+          {
+            "title": "Geological Reconnaissance",
+            "body": "Conducting preliminary field surveys, sampling, and mineralization mapping to de-risk future development targets."
+          },
+          {
+            "title": "Joint Venture Readiness",
+            "body": "Structuring technical and capital partnerships to advance high-potential prospects toward feasibility and future production."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "governance",
+    "menuLabel": "Governance",
+    "seoTitle": "Governance & Responsible Sourcing",
+    "seoDescription": "Our commitment to ethical, transparent, and compliant gold and mineral supply chains.",
+    "sections": [
+      {
+        "type": "richText",
+        "heading": "Commitment to Ethical & Transparent Operations",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "At Bardahab Mining Corporation, institutional trust is the foundation of our business. We hold ourselves to rigorous international compliance, traceability, and environmental standards across our gold and mineral supply chains."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Know Your Customer (KYC) & Anti-Money Laundering (AML)"
+          },
+          {
+            "type": "paragraph",
+            "text": "We maintain due diligence protocols across our procurement and trading activities, including identity verification, licensing checks, and source-of-origin documentation, to support regulatory compliance and help prevent illicit trade."
+          },
+          {
+            "type": "heading",
+            "level": 3,
+            "text": "Conflict-Free & Traceable Supply Chains"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our sourcing practices are guided by the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas. We work to document mineral lots from point of origin through assaying, refining, and export."
+          },
+          {
+            "type": "link",
+            "text": "Read the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas",
+            "href": "https://www.oecd.org/en/topics/sub-issues/responsible-mineral-supply-chains.html"
+          }
+        ]
+      },
+      {
+        "type": "valueList",
+        "heading": "Environmental & Community Stewardship",
+        "values": [
+          {
+            "title": "Responsible Processing",
+            "body": "Minimizing chemical footprint and enforcing safe handling protocols during smelting, assaying, and refining operations."
+          },
+          {
+            "title": "Artisanal & Local Empowerment",
+            "body": "Supporting local mining communities with fair, assay-backed pricing, transparent weighing, and technical guidance on safer, cleaner extraction practices."
+          },
+          {
+            "title": "Sustainable Exploration",
+            "body": "Conducting early-stage geological surveys with minimal ecological disturbance and strict adherence to national environmental regulations."
+          }
+        ]
+      },
+      {
+        "type": "documentList",
+        "heading": "Policy Documents",
+        "documents": []
+      }
+    ]
+  },
+  {
+    "slug": "contact",
+    "menuLabel": "Contact Us",
+    "seoTitle": "Contact Us",
+    "seoDescription": "Reach Bardahab Mining Corporation's trading, exploration and general inquiry desks.",
+    "sections": [
+      {
+        "type": "richText",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "Whether you are a gold or mineral supplier, an international off-taker, or a strategic investment partner, our corporate team is ready to connect."
+          }
+        ]
+      },
+      {
+        "type": "contactPanel"
+      },
+      {
+        "type": "inquiryForm"
+      }
+    ]
+  },
+  {
+    "slug": "privacy",
+    "menuLabel": "Privacy Policy",
+    "seoTitle": "Privacy Policy",
+    "seoDescription": "What this website collects, why, and how to request access or deletion.",
+    "sections": [
+      {
+        "type": "richText",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "This Privacy Policy is a draft pending legal review (LEG-03) and will be updated to confirm which data protection laws apply, including for visitors outside Somaliland (PRV-03)."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "What we collect"
+          },
+          {
+            "type": "paragraph",
+            "text": "When you submit our inquiry form, we collect your name, optional company name, email address and/or phone number, area of interest, message, and the date and time of your consent. We do not collect identity documents, bank details, or payment information through this website."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Why we collect it"
+          },
+          {
+            "type": "paragraph",
+            "text": "To respond to your inquiry and route it to the relevant desk (General Inquiries, Trading & Offtake, or Exploration & JVs)."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "How long we keep it"
+          },
+          {
+            "type": "paragraph",
+            "text": "Inquiry records are deleted or made anonymous 24 months after the inquiry is closed, unless Bardahab sets another period. Suspected spam submissions are deleted after 30 days."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Who receives it"
+          },
+          {
+            "type": "paragraph",
+            "text": "Authorized Bardahab staff who handle inquiries for the relevant desk, and the service providers who host this website, deliver email, and provide analytics."
+          },
+          {
+            "type": "heading",
+            "level": 2,
+            "text": "Your rights"
+          },
+          {
+            "type": "paragraph",
+            "text": "You may ask us to find, export, or delete your personal data by contacting info@bardahab.com."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "terms",
+    "menuLabel": "Terms of Use",
+    "seoTitle": "Terms of Use",
+    "seoDescription": "Terms governing use of this website.",
+    "sections": [
+      {
+        "type": "richText",
+        "body": [
+          {
+            "type": "paragraph",
+            "text": "This Terms of Use page is a draft pending legal review (LEG-03)."
+          },
+          {
+            "type": "paragraph",
+            "text": "The content on this website is provided for general information purposes only and does not constitute an offer to buy, sell, or invest in gold, minerals, or any related security or instrument. Nothing on this website should be relied upon as financial, legal, or investment advice."
+          },
+          {
+            "type": "paragraph",
+            "text": "Submitting an inquiry through this website does not create any binding commercial agreement between you and Bardahab Mining Corporation."
+          }
+        ]
+      }
+    ]
+  }
+]
