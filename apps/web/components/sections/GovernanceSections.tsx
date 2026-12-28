@@ -85,7 +85,7 @@ export function GovernanceSections({ page, contactSettings }: { page: Page; cont
                     </p>
                   ))}
                 </div>
-                {/traceable/i.test(topic.title) && (
+                {/traceable|raadraac/i.test(topic.title) && (
                   <ol
                     aria-label="Supply chain steps"
                     className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 bg-[#f4f6fa] p-4 text-sm font-semibold text-graphite"

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { T } from "../i18n";
 import Link from "next/link";
 import type { ImageValue, PageSection, PageText } from "@bardahab/shared";
 import { Container } from "../ui/Container";
@@ -9,7 +11,7 @@ import { Container } from "../ui/Container";
  */
 
 // #85591a is the darker gold: the brand gold is too faint on light bands (BRD-04).
-export function Eyebrow({ children, onNavy = false }: { children: string; onNavy?: boolean }) {
+export function Eyebrow({ children, onNavy = false }: { children: ReactNode; onNavy?: boolean }) {
   return (
     <p
       className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] ${onNavy ? "text-gold" : "text-[#85591a]"}`}
@@ -75,7 +77,7 @@ export function Photo({ image, caption, className = "" }: { image?: ImageValue; 
       className={`relative aspect-[4/3] border border-ivory/10 bg-gradient-to-br from-[#08182f] to-[#1d3557] ${className}`}
     >
       <figcaption className="absolute bottom-3 left-3 bg-[#08182f] px-2 py-1 text-xs text-ivory">
-        {caption} - Illustration placeholder
+        <T>{caption}</T> - <T>Illustration placeholder</T>
       </figcaption>
     </figure>
   );

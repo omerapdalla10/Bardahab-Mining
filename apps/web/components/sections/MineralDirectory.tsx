@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../i18n";
 import Link from "next/link";
 import { useState } from "react";
 import { inquiryHref } from "./inquiry-href";
@@ -11,7 +12,10 @@ const field = "mt-1 block w-full border border-graphite/50 bg-white p-2 font-nor
 /** The table of minerals with a name search and a category filter. */
 export function MineralDirectory({ minerals, categories }: { minerals: Mineral[]; categories: string[] }) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
+  const [chosen, setCategory] = useState("");
+  const t = useT();
+  // A language change renames the categories, which drops the old choice.
+  const category = categories.includes(chosen) ? chosen : "";
   const query = search.trim().toLowerCase();
   const shown = minerals.filter(
     (m) => (!category || m.category === category) && m.name.toLowerCase().includes(query),
@@ -21,19 +25,19 @@ export function MineralDirectory({ minerals, categories }: { minerals: Mineral[]
     <>
       <div className="mt-5 grid gap-4 bg-[#f4f6fa] p-4 text-sm font-medium text-graphite sm:grid-cols-2">
         <label className="block">
-          Search by mineral name
+          {t("Search by mineral name")}
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="e.g. copper"
+            placeholder={t("e.g. copper")}
             className={field}
           />
         </label>
         <label className="block">
-          Category
+          {t("Category")}
           <select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-            <option value="">All categories</option>
+            <option value="">{t("All categories")}</option>
             {categories.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -44,7 +48,7 @@ export function MineralDirectory({ minerals, categories }: { minerals: Mineral[]
       </div>
 
       <p role="status" className="mt-4 text-sm text-ivory/85">
-        {shown.length} {shown.length === 1 ? "mineral" : "minerals"} found
+        {shown.length} {t(shown.length === 1 ? "mineral found" : "minerals found")}
       </p>
 
       {/* MIN-02: no sideways scrolling, so each row stacks on a narrow screen. */}
@@ -54,7 +58,7 @@ export function MineralDirectory({ minerals, categories }: { minerals: Mineral[]
             <tr className="border-b-2 border-gold bg-[#08182f] text-ivory">
               {["Mineral", "Category", "Form supplied"].map((h) => (
                 <th key={h} scope="col" className="p-3 font-semibold">
-                  {h}
+                  {t(h)}
                 </th>
               ))}
             </tr>
@@ -71,7 +75,7 @@ export function MineralDirectory({ minerals, categories }: { minerals: Mineral[]
                     className="inline-block py-1 font-semibold underline decoration-gold decoration-2 underline-offset-4"
                   >
                     {mineral.name}
-                    <span className="sr-only">: inquire</span> <span aria-hidden="true">↗</span>
+                    <span className="sr-only">: {t("Inquire")}</span> <span aria-hidden="true">↗</span>
                   </Link>
                 </td>
                 <td className="block md:table-cell md:p-3">{mineral.category}</td>

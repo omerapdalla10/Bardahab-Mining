@@ -76,6 +76,14 @@ html {
   display: block;
 }
 
+/* Somali menu names are longer, so they sit closer on laptop screens. */
+@media (min-width: 80rem) and (max-width: 95.99rem) {
+  .site[lang="so"] header nav[aria-label="Primary"] ul {
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* Staff area building blocks, so every admin screen looks the same. */
 @layer components {
   .admin-title {

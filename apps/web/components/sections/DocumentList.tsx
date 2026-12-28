@@ -1,3 +1,4 @@
+import { T } from "../i18n";
 import type { PageSection } from "@bardahab/shared";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -23,7 +24,7 @@ export function DocumentList({
                 </p>
               </div>
               <a href={doc.href} className="font-medium text-graphite underline">
-                Download
+                <T>Download</T>
               </a>
             </li>
           ))}

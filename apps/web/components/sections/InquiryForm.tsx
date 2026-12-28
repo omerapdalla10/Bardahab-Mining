@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
+import { useLang, useT } from "../i18n";
 import type { AreaOfInterest } from "@bardahab/shared";
 import { AREA_LABELS, AREAS_OF_INTEREST, inquirySchema, pageText, type PageContentValues } from "@bardahab/shared";
 
@@ -27,6 +28,8 @@ function isAreaOfInterest(value: string | null): value is AreaOfInterest {
 export function InquiryForm({ content }: { content?: PageContentValues }) {
   const text = pageText("contact", content);
   const searchParams = useSearchParams();
+  const t = useT();
+  const lang = useLang();
   const presetArea = searchParams.get("area");
   const presetCategory = searchParams.get("category");
 
@@ -38,7 +41,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
     email: "",
     phone: "",
     area: isAreaOfInterest(presetArea) ? presetArea : "general",
-    message: presetCategory ? `Regarding: ${presetCategory}\n\n` : "",
+    message: presetCategory ? `${t("Regarding")}: ${presetCategory}\n\n` : "",
     consent: false,
     website: "",
   }));
@@ -71,10 +74,11 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
       const fieldErrors: Record<string, string> = {};
       for (const issue of result.error.issues) {
         const key = issue.path[0] ? String(issue.path[0]) : "form";
-        fieldErrors[key] = issue.message;
+        // The schema's own messages are English only.
+        fieldErrors[key] = lang === "so" && t(issue.message) === issue.message ? t("Please check this field.") : t(issue.message);
       }
       if (!values.consent) {
-        fieldErrors.consent = "Please accept the Privacy Policy to continue.";
+        fieldErrors.consent = t("Please accept the Privacy Policy to continue.");
       }
       setErrors(fieldErrors);
       return;
@@ -103,7 +107,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
       <div id="inquiry" className="scroll-mt-24 border border-graphite/15 border-t-4 border-t-gold bg-white p-6 text-graphite shadow-lg shadow-graphite/5 sm:p-8 text-center">
         <h2 className="font-heading text-2xl font-semibold text-graphite sm:text-3xl">{text.text("form.thanksTitle")}</h2>
         <p className="mt-3">
-          Your inquiry has been received. Reference <strong>{reference}</strong>. {text.text("form.thanksBody")}
+          {t("Your inquiry has been received. Reference")} <strong>{reference}</strong>. {text.text("form.thanksBody")}
         </p>
       </div>
     );
@@ -115,8 +119,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
 
         {status === "error" && (
           <p role="alert" className="mt-4 rounded-sm border-2 border-graphite p-3">
-            We could not reach the server. Your details are still here — please try again, or email
-            us directly at the desk shown in the footer.
+            {t("We could not reach the server. Your details are still here — please try again, or email us directly at the desk shown in the footer.")}
           </p>
         )}
 
@@ -135,7 +138,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
             />
           </div>
 
-          <Field label="Full name" error={errors.fullName} htmlFor="fullName">
+          <Field label={t("Full name")} error={errors.fullName} htmlFor="fullName">
             <input
               id="fullName"
               name="fullName"
@@ -148,7 +151,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
             />
           </Field>
 
-          <Field label="Company name (optional)" htmlFor="company">
+          <Field label={t("Company name (optional)")} htmlFor="company">
             <input
               id="company"
               name="company"
@@ -160,10 +163,10 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
           </Field>
 
           <Field
-            label="Email address"
+            label={t("Email address")}
             error={errors.email ?? errors.contact}
             htmlFor="email"
-            hint="Provide an email address or a phone number."
+            hint={t("Provide an email address or a phone number.")}
           >
             <input
               id="email"
@@ -176,7 +179,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
             />
           </Field>
 
-          <Field label="Phone number" error={errors.phone} htmlFor="phone">
+          <Field label={t("Phone number")} error={errors.phone} htmlFor="phone">
             <input
               id="phone"
               name="phone"
@@ -188,7 +191,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
           </Field>
 
           <fieldset className="sm:col-span-2">
-            <legend className="font-medium">Area of interest</legend>
+            <legend className="font-medium">{t("Area of interest")}</legend>
             <div className="mt-1 grid gap-3 sm:grid-cols-2">
               {AREAS_OF_INTEREST.map((area) => (
                 <label
@@ -203,14 +206,14 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
                     onChange={() => update("area", area)}
                     className="accent-graphite"
                   />
-                  {AREA_LABELS[area]}
+                  {t(AREA_LABELS[area])}
                 </label>
               ))}
             </div>
             {errors.area && <ErrorText>{errors.area}</ErrorText>}
           </fieldset>
 
-          <Field label="Message" error={errors.message} htmlFor="message" wide>
+          <Field label={t("Message")} error={errors.message} htmlFor="message" wide>
             <textarea
               id="message"
               name="message"
@@ -241,9 +244,9 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
                 className="mt-1 accent-graphite"
               />
               <span>
-                I have read and agree to the{" "}
+                {t("I have read and agree to the")}{" "}
                 <a href="/privacy" className="underline">
-                  Privacy Policy
+                  {t("Privacy Policy")}
                 </a>
                 .
               </span>
@@ -258,7 +261,7 @@ export function InquiryForm({ content }: { content?: PageContentValues }) {
             disabled={status === "submitting"}
             className="inline-flex items-center justify-center rounded-sm bg-gold px-8 py-3 font-medium text-graphite transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
           >
-            {status === "submitting" ? "Sending…" : "Submit"}
+            {t(status === "submitting" ? "Sending…" : "Submit")}
           </button>
         </form>
     </div>

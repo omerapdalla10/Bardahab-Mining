@@ -1,3 +1,4 @@
+import { T } from "../i18n";
 import type { PageSection } from "@bardahab/shared";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
@@ -21,10 +22,10 @@ export function CommodityList({
           <thead className="bg-graphite text-ivory">
             <tr className="border-b-2 border-gold">
               <th scope="col" className="p-4 font-heading">
-                Commodity Category
+                <T>Commodity Category</T>
               </th>
               <th scope="col" className="p-4 font-heading">
-                Specifications &amp; Target Products
+                <T>Specifications &amp; Target Products</T>
               </th>
               <th scope="col" className="p-4">
                 <span className="sr-only">Action</span>
@@ -41,7 +42,7 @@ export function CommodityList({
                     href={`/contact?area=offtake&category=${encodeURIComponent(commodity.category)}#inquiry`}
                     variant="primary"
                   >
-                    Inquire
+                    <T>Inquire</T>
                   </Button>
                 </td>
               </tr>
@@ -60,7 +61,7 @@ export function CommodityList({
                   href={`/contact?area=offtake&category=${encodeURIComponent(commodity.category)}#inquiry`}
                   variant="primary"
                 >
-                  Inquire
+                  <T>Inquire</T>
                 </Button>
               </div>
             </li>

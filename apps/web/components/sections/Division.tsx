@@ -1,3 +1,4 @@
+import { T } from "../i18n";
 import type { PageSection } from "@bardahab/shared";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
@@ -39,7 +40,7 @@ export function Division({ section }: { section: Extract<PageSection, { type: "d
                 <p className="mt-4 max-w-3xl leading-relaxed">{division.body}</p>
                 <div className="mt-6">
                   <Button href={`/contact?area=${division.inquiryArea}#inquiry`} variant="outlineDark">
-                    Inquire about {areaLabelByInquiryArea[division.inquiryArea]}
+                    <T>Inquire about</T> <T>{areaLabelByInquiryArea[division.inquiryArea]}</T>
                   </Button>
                 </div>
               </div>

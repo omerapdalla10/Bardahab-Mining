@@ -1830,7 +1830,7 @@
                           ]
                         },
                         {
-                          "maxItems": 100,
+                          "maxItems": 1000,
                           "type": "array",
                           "items": {
                             "type": "object",
@@ -1840,7 +1840,7 @@
                             },
                             "additionalProperties": {
                               "type": "string",
-                              "maxLength": 2000
+                              "maxLength": 5000
                             }
                           }
                         }

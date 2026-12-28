@@ -107,6 +107,7 @@ test("inquiry from a mineral category (AT-03, AT-04, MIN-04)", async ({ page }) 
 });
 
 test("edit, preview and publish a page (AT-06)", async ({ page, browser }, testInfo) => {
+  test.slow(); // signs in, publishes and adds a project: close to the default limit
   const { email, password } = JSON.parse(readFileSync(path.join(__dirname, ".auth.json"), "utf8"));
   const headline = `Preview check ${testInfo.project.name}`;
   const headers = { Origin: "http://localhost:3100" };
@@ -224,3 +225,27 @@ test("wording, a picture and a new section edited on screen reach the website", 
   }
   await visitor.close();
 });
+
+test("the Somali button translates the site and is remembered", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "SO Soomaali" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Waxaan Dahabka");
+  await page.goto("/about");
+  await expect(page.locator("main")).toContainText("Hadafkeenna");
+  await page.goto("/contact");
+  await expect(page.getByLabel("Magaca oo buuxa")).toBeVisible();
+  await page.getByRole("button", { name: "EN English" }).click();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+});
+
+for (const width of [320, 1280]) {
+  test(`Somali pages fit ${width} px and pass the accessibility scan`, async ({ page, context }) => {
+    await context.addCookies([{ name: "lang", value: "so", url: "http://localhost:3100" }]);
+    await page.setViewportSize({ width, height: 800 });
+    for (const url of ["/", "/our-business/gold", "/minerals", "/operations", "/governance", "/contact"]) {
+      await page.goto(url);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), url).toBeLessThanOrEqual(0);
+      expect((await new AxeBuilder({ page }).analyze()).violations, url).toEqual([]);
+    }
+  });
+}
