@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "../i18n";
 import { useEffect, useState } from "react";
 
 /** Copies a desk's email address, for visitors without an email program set up. */
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const t = useT();
 
   async function copy() {
     try {
@@ -18,7 +20,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <button type="button" onClick={copy} className="text-sm underline hover:text-gold">
-      <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+      <span aria-live="polite">{t(copied ? "Copied" : "Copy email")}</span>
       <span className="sr-only"> {email}</span>
     </button>
   );
@@ -27,6 +29,7 @@ export function CopyEmail({ email }: { email: string }) {
 /** The time at head office, so visitors abroad know when to expect an answer. */
 export function OfficeTime() {
   const [time, setTime] = useState("");
+  const t = useT();
 
   useEffect(() => {
     const format = new Intl.DateTimeFormat("en-GB", {
@@ -42,5 +45,5 @@ export function OfficeTime() {
   }, []);
 
   if (!time) return null;
-  return <p className="mt-1 text-sm text-ivory/80">Office time now: {time} (EAT)</p>;
+  return <p className="mt-1 text-sm text-ivory/80">{t("Office time now")}: {time.replace(/^[A-Za-z]+/, t)} (EAT)</p>;
 }

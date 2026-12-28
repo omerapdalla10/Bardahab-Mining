@@ -1,3 +1,5 @@
+import { LangProvider } from "@/components/i18n";
+import { getDictionary, getLang } from "@/lib/content/api";
 import Link from "next/link";
 import { getSiteContent, siteText } from "@/lib/content/site";
 import { getContactSettings } from "@/lib/content/api";
@@ -11,8 +13,12 @@ export default async function NotFound() {
 
   const site = siteText(await getSiteContent());
 
+  const lang = await getLang();
+  const dictionary = (await getDictionary()) ?? {};
+
   return (
-    <div className="site">
+    <LangProvider lang={lang} dictionary={dictionary}>
+    <div className="site" lang={lang}>
       <Header currentSlug="__none__" site={site} />
       <main className="bg-graphite py-24 text-center">
         <Container>
@@ -32,5 +38,6 @@ export default async function NotFound() {
       </main>
       <Footer contactSettings={contactSettings} site={site} />
     </div>
+    </LangProvider>
   );
 }

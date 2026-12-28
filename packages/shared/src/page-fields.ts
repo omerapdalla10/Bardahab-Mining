@@ -22,7 +22,7 @@ export const imageValueSchema = z.object({
 
 export const pageContentValuesSchema = z.record(
   z.string().max(80),
-  z.union([z.string().max(5000), imageValueSchema, z.array(z.record(z.string().max(40), z.string().max(2000))).max(100)]),
+  z.union([z.string().max(5000), imageValueSchema, z.array(z.record(z.string().max(40), z.string().max(5000))).max(1000)]),
 );
 
 export type Column = { key: string; label: string; type?: "text" | "textarea" | "url"; hint?: string };

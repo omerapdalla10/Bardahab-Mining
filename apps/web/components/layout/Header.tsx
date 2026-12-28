@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PageText } from "@bardahab/shared";
 import { buildNav } from "@/lib/content/site";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { MobileMenu } from "./MobileMenu";
 import { NavDropdown } from "./NavDropdown";
 import { PartnerButton } from "./PartnerButton";
@@ -14,8 +15,8 @@ export function Header({ currentSlug, site }: { currentSlug: string; site: PageT
   return (
     <header className="sticky top-0 z-40 border-b border-gold/20 bg-graphite/95 backdrop-blur">
       {/* Wider than the page content so the menu and buttons fit on one line. */}
-      <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between gap-3">
+      <div className="mx-auto w-full max-w-[96rem] px-3 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-1.5 sm:gap-3">
           <Link href="/" aria-label="Bardahab Mining Corporation — Home" className="flex shrink-0 items-center">
             <Image
               src={site.image("logo.dark")?.url ?? "/brand/logo.png"}
@@ -23,7 +24,7 @@ export function Header({ currentSlug, site }: { currentSlug: string; site: PageT
               width={720}
               height={210}
               priority
-              className="logo-dark h-11 w-auto sm:h-12 2xl:h-14"
+              className="logo-dark h-[1.875rem] w-auto sm:h-12 xl:h-10 2xl:h-12"
             />
             <Image
               src={site.image("logo.light")?.url ?? "/brand/logo-on-light.png"}
@@ -31,12 +32,12 @@ export function Header({ currentSlug, site }: { currentSlug: string; site: PageT
               width={720}
               height={210}
               priority
-              className="logo-light h-11 w-auto sm:h-12 2xl:h-14"
+              className="logo-light h-[1.875rem] w-auto sm:h-12 xl:h-10 2xl:h-12"
             />
           </Link>
 
           <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-5 whitespace-nowrap text-sm 2xl:gap-6 2xl:text-base">
+            <ul className="flex items-center gap-3 whitespace-nowrap text-[0.8125rem] 2xl:gap-5 2xl:text-[0.9375rem]">
               {nav.map((item) =>
                 item.children ? (
                   <NavDropdown
@@ -60,9 +61,10 @@ export function Header({ currentSlug, site }: { currentSlug: string; site: PageT
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <PartnerButton {...partner} className="hidden sm:inline-flex" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
+            <LanguageSwitch />
+            <PartnerButton {...partner} className="hidden sm:inline-flex" />
             <MobileMenu currentSlug={currentSlug} nav={nav} partner={partner} />
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { T } from "../i18n";
 import type { ContactSettings } from "@bardahab/shared";
 import { Container } from "../ui/Container";
 
@@ -11,7 +12,7 @@ export function ContactPanel({ contactSettings }: { contactSettings: ContactSett
         <div className="grid gap-6 md:grid-cols-2">
           <div className="border-t-4 border-gold bg-graphite/5 p-7">
             <h2 className="font-heading text-xl font-semibold text-graphite">
-              Corporate Headquarters &amp; Desks
+              <T>Corporate Headquarters &amp; Desks</T>
             </h2>
             <p className="mt-3 font-medium text-graphite">{companyName}</p>
             {/* CON-06: street address and phone stay hidden, never a placeholder, until supplied. */}
@@ -30,29 +31,29 @@ export function ContactPanel({ contactSettings }: { contactSettings: ContactSett
             {mapUrl && (
               <p className="mt-3">
                 <a href={mapUrl} target="_blank" rel="noreferrer" className="font-medium text-graphite underline">
-                  Open in maps
+                  <T>Open in maps</T>
                 </a>
               </p>
             )}
           </div>
 
           <div className="border-t-4 border-gold bg-graphite/5 p-7">
-            <h2 className="font-heading text-xl font-semibold text-graphite">Desks</h2>
+            <h2 className="font-heading text-xl font-semibold text-graphite"><T>Desks</T></h2>
             <ul className="mt-3 space-y-2 text-graphite">
               <li>
-                <span className="font-medium">General Inquiries:</span>{" "}
+                <span className="font-medium"><T>General Inquiries</T>:</span>{" "}
                 <a className="underline" href={`mailto:${desks.general}`}>
                   {desks.general}
                 </a>
               </li>
               <li>
-                <span className="font-medium">Trading &amp; Offtake:</span>{" "}
+                <span className="font-medium"><T>Trading &amp; Offtake</T>:</span>{" "}
                 <a className="underline" href={`mailto:${desks.trading}`}>
                   {desks.trading}
                 </a>
               </li>
               <li>
-                <span className="font-medium">Exploration &amp; JVs:</span>{" "}
+                <span className="font-medium"><T>Exploration &amp; JVs</T>:</span>{" "}
                 <a className="underline" href={`mailto:${desks.projects}`}>
                   {desks.projects}
                 </a>

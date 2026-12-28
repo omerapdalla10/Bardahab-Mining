@@ -1,3 +1,4 @@
+import { T } from "../i18n";
 import { Suspense } from "react";
 import Link from "next/link";
 import { pageText, type ContactSettings, type Page, type PageText } from "@bardahab/shared";
@@ -92,7 +93,7 @@ function Office({ settings, text }: { settings: ContactSettings; text: PageText 
         {mapUrl && (
           <p className="mt-3">
             <a href={mapUrl} target="_blank" rel="noreferrer" className="text-gold underline">
-              Open in maps
+              <T>Open in maps</T>
             </a>
           </p>
         )}

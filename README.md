@@ -1,43 +1,30 @@
-# Bardahab Mining Corporation — Website
+# Bardahab Mining Corporation
 
-Monorepo for the corporate website: `apps/web` (Next.js), `apps/api` (Express), `packages/shared` (Zod schemas and types used by both).
+The website of Bardahab Mining Corporation, a gold and mineral company based in Hargeisa, Somaliland. It presents the company to gold and mineral suppliers, international buyers and investment partners, and gives them a way to get in touch. It is available in English and Somali.
 
-The API is described in `docs/openapi.json`. The SRS and system design documents are held by Bardahab, outside this repository.
+## What the website shows
 
-## Stage 1 — Foundation
+- **Home:** who the company is, its value chain from sourcing to export, and its divisions.
+- **About Us:** the company's mission, vision and core values.
+- **Our Business:** three divisions: Gold Trading & Refining, Mineral Trading & Procurement, and Mining Development.
+- **Mineral Portfolio:** precious metals, base and energy-transition metals, industrial minerals, and gemstones, with a searchable list.
+- **Operations & Projects:** regional sourcing, processing and export, and exploration projects in development.
+- **Governance:** responsible and traceable sourcing, compliance, and care for the environment and local communities.
+- **Contact Us:** an inquiry form and the desks for general questions, trading and offtake, and exploration partnerships.
+- **Privacy Policy and Terms of Use.**
 
-```
-npm install
-npm run dev:api    # http://localhost:4000/api/health
-npm run dev:web    # http://localhost:3000
-```
+## What visitors can do
 
-Requires a local MongoDB at `mongodb://127.0.0.1:27017/bardahab` (or set `MONGODB_URI` in `apps/api/.env`). The API starts and serves `/api/health` even if MongoDB is not reachable; it reports `"degraded"` until connected.
+- Read the site in English or Somali.
+- Choose a light or dark look.
+- Send an inquiry to the right desk and receive a reference number.
 
-## Testing
+## What staff can do
 
-```
-npm run typecheck
-npm test            # API tests, temporary database
-npm run test:e2e    # builds, then browser tests in installed Chrome and Edge
-```
+Staff sign in to a private dashboard to manage the website without changing any code:
 
-## Editing the website
-
-Sign in at `/admin`. Each page has its own entry in the menu: change the text, pictures or sections, then **Publish**. Menu names, logos and footer links are under **Header & footer**; address, phone and desk emails under **Settings**.
-
-Wording that is not part of a section is listed in `packages/shared/src/page-fields.ts`. To make a new text editable, add it there and read it in the component.
-
-## Secrets
-
-`.env` files are never committed. To keep an encrypted copy, run `npm run env:lock` and store `env.vault` somewhere safe, away from this computer. `npm run env:unlock` restores the files. The password cannot be recovered.
-
-## Before going live
-
-1. Set the API values in `apps/api/.env.example` in the host's protected settings, with new random secrets and `NODE_ENV=production`.
-2. Set `TRUST_PROXY_HOPS` to the number of proxies in front of the API, and check the inquiry limit on the real host.
-3. On the live site only, set `SITE_INDEXABLE=true` before building the web app.
-4. Run `npm run setup-db --workspace apps/api` once with a database account that may change collection rules.
-5. Add a cloud storage provider in `apps/api/src/lib/storage.ts` (uploads currently go to local disk).
-6. Schedule a daily `npm run backup --workspace apps/api -- <folder>`, stored away from the server and kept 30 days.
-   Restore into an empty database with `npm run restore --workspace apps/api -- <folder>`.
+- Edit the text, pictures and sections of every page, preview the changes and publish them.
+- Manage minerals, projects, images and documents.
+- Correct the Somali translations.
+- Read and follow up on inquiries.
+- Manage staff accounts and review the activity log.

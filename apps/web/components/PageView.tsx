@@ -1,6 +1,7 @@
+import { LangProvider, T } from "./i18n";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { pageText, type Page } from "@bardahab/shared";
-import { getContactSettings } from "@/lib/content/api";
+import { getContactSettings, getDictionary, getLang } from "@/lib/content/api";
 import { contactSettings as contactSettingsFallback } from "@/lib/content/contact-settings";
 import { getSiteContent, siteText } from "@/lib/content/site";
 import { Footer } from "./layout/Footer";
@@ -45,14 +46,17 @@ export async function PageView({
   const contactSettings = await getContactSettings(contactSettingsFallback);
   const site = siteText(siteContent ?? (await getSiteContent()));
   const t = pageText(page.slug || "home", page.content);
+  const lang = await getLang();
+  const dictionary = (await getDictionary()) ?? {};
 
   return (
-    <div className="site">
+    <LangProvider lang={lang} dictionary={dictionary}>
+    <div className="site" lang={lang}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-gold focus:px-4 focus:py-2 focus:text-graphite"
       >
-        Skip to content
+        <T>Skip to content</T>
       </a>
       <Header currentSlug={page.slug} site={site} />
       <main id="main">
@@ -75,5 +79,6 @@ export async function PageView({
       </main>
       <Footer contactSettings={contactSettings} site={site} />
     </div>
+    </LangProvider>
   );
 }

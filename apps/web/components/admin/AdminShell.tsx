@@ -54,6 +54,7 @@ const NAV: { group: string; items: Item[] }[] = [
       { href: "/admin/commodities", label: "Minerals", icon: "minerals", roles: EDITORS },
       { href: "/admin/projects", label: "Projects", icon: "projects", roles: EDITORS },
       { href: "/admin/media", label: "Media", icon: "media", roles: EDITORS },
+      { href: "/admin/translations", label: "Translations", icon: "language", roles: EDITORS },
     ],
   },
   {

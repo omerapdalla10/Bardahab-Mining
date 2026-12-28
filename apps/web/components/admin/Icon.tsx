@@ -9,6 +9,7 @@ const paths = {
   users: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 12-4 12 0M16 5a3 3 0 0 1 0 6M18 15c2 1 3 2 3 5",
   activity: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
   menu: "M4 7h16M4 12h16M4 17h16",
+  language: "M3 5h10M8 3v2c0 5-2 8-5 10M6 9c1 3 3 5 6 6M13 21l4-10 4 10M14.5 17h5",
   search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
   external: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   arrow: "M5 12h14M13 6l6 6-6 6",
