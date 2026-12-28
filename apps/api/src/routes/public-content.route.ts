@@ -2,6 +2,7 @@ import { Router } from "express";
 import { Page } from "../db/models/page.js";
 import { Commodity } from "../db/models/commodity.js";
 import { Project } from "../db/models/project.js";
+import { Media } from "../db/models/media.js";
 import { getSettings } from "../db/models/settings.js";
 
 export const publicContentRouter = Router();
@@ -24,6 +25,7 @@ publicContentRouter.get("/pages/:slug", async (req, res, next) => {
       seoDescription: page.published.seoDescription,
       socialImage: page.published.socialImage,
       sections: page.published.sections,
+      content: page.published.content,
     });
   } catch (err) {
     next(err);
@@ -49,6 +51,8 @@ publicContentRouter.get("/commodities", async (_req, res, next) => {
 publicContentRouter.get("/projects", async (_req, res, next) => {
   try {
     const projects = await Project.find({ published: { $ne: null } }).sort({ "published.date": -1 });
+    const media = await Media.find({ _id: { $in: projects.map((p) => p.published!.mediaId).filter(Boolean) } });
+    const images = new Map(media.map((m) => [String(m._id), m]));
     res.status(200).json({
       projects: projects.map((p) => ({
         id: p._id,
@@ -56,7 +60,8 @@ publicContentRouter.get("/projects", async (_req, res, next) => {
         status: p.published!.status,
         summary: p.published!.summary,
         date: p.published!.date,
-        mediaId: p.published!.mediaId,
+        mediaUrl: images.get(p.published!.mediaId ?? "")?.url,
+        mediaAlt: images.get(p.published!.mediaId ?? "")?.altText ?? undefined,
       })),
     });
   } catch (err) {

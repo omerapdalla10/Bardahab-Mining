@@ -2,9 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { SITE_NAV } from "@bardahab/shared";
+import type { NavItem } from "@/lib/content/site";
+import { PartnerButton } from "./PartnerButton";
 
-export function MobileMenu({ currentSlug }: { currentSlug: string }) {
+export function MobileMenu({
+  currentSlug,
+  nav,
+  partner,
+}: {
+  currentSlug: string;
+  nav: NavItem[];
+  partner: { label: string; href: string };
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
@@ -17,7 +26,7 @@ export function MobileMenu({ currentSlug }: { currentSlug: string }) {
   }, []);
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -43,7 +52,7 @@ export function MobileMenu({ currentSlug }: { currentSlug: string }) {
       {open && (
         <nav id={menuId} aria-label="Mobile" className="absolute inset-x-0 top-full border-t border-gold/20 bg-graphite">
           <ul className="flex flex-col px-4 py-2">
-            {SITE_NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -53,8 +62,28 @@ export function MobileMenu({ currentSlug }: { currentSlug: string }) {
                 >
                   {item.menuLabel}
                 </Link>
+                {item.children && (
+                  <ul className="ml-4 border-l border-gold/30">
+                    {item.children
+                      .filter((child) => child.href !== item.href)
+                      .map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            onClick={() => setOpen(false)}
+                            className="block px-3 py-2 text-sm text-ivory hover:underline"
+                          >
+                            {child.menuLabel}
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </li>
             ))}
+            <li className="py-3 sm:hidden">
+              <PartnerButton {...partner} className="flex w-full" onClick={() => setOpen(false)} />
+            </li>
           </ul>
         </nav>
       )}

@@ -1,19 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { PageSection } from "@bardahab/shared";
-import { apiFetch } from "@/lib/admin/api";
+import { MediaPicker, type MediaItem } from "../MediaPicker";
 import { EditorField, inputClass } from "./EditorField";
 
 type DocumentListSection = Extract<PageSection, { type: "documentList" }>;
-
-interface MediaRow {
-  _id: string;
-  kind: "image" | "document";
-  title: string;
-  url: string;
-  bytes: number;
-}
 
 function formatSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
@@ -27,15 +18,7 @@ export function DocumentListEditor({
   section: DocumentListSection;
   onChange: (next: DocumentListSection) => void;
 }) {
-  const [library, setLibrary] = useState<MediaRow[]>([]);
-
-  useEffect(() => {
-    apiFetch<{ media: MediaRow[] }>("/admin/media").then((r) =>
-      setLibrary(r.media.filter((m) => m.kind === "document")),
-    );
-  }, []);
-
-  function addDocument(media: MediaRow) {
+  function addDocument(media: MediaItem) {
     onChange({
       ...section,
       documents: [
@@ -83,33 +66,7 @@ export function DocumentListEditor({
         </div>
       ))}
 
-      {library.length > 0 && (
-        <EditorField label="Add a document from the media library">
-          <select
-            defaultValue=""
-            onChange={(e) => {
-              const media = library.find((m) => m._id === e.target.value);
-              if (media) addDocument(media);
-              e.target.value = "";
-            }}
-            className={inputClass}
-          >
-            <option value="" disabled>
-              Choose a file…
-            </option>
-            {library.map((m) => (
-              <option key={m._id} value={m._id}>
-                {m.title}
-              </option>
-            ))}
-          </select>
-        </EditorField>
-      )}
-      {library.length === 0 && (
-        <p className="text-sm text-graphite/60">
-          No PDFs uploaded yet — add one from the Media screen first.
-        </p>
-      )}
+      <MediaPicker kind="document" buttonLabel="+ Add a PDF" onSelect={addDocument} />
     </div>
   );
 }

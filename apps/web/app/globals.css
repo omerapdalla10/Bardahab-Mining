@@ -5,3 +5,110 @@ body {
   background-color: var(--color-graphite);
   color: var(--color-ivory);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Soft gold light used behind the hero and page titles. */
+.gold-glow {
+  background-image: radial-gradient(
+    60% 90% at 85% 20%,
+    color-mix(in srgb, var(--color-gold) 14%, transparent),
+    transparent 70%
+  );
+}
+
+/*
+ * Light mode. Public pages only (.site); the admin area keeps its own look.
+ * The colour tokens swap roles: "graphite" is the page background and "ivory"
+ * the text. The gold is darkened so it stays readable on white (BRD-04).
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="light"] body:has(.site) {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .site {
+  --color-graphite: #ffffff;
+  --color-ivory: #0a2342;
+  --color-gold: #85591a;
+  background-color: var(--color-graphite);
+  color: var(--color-ivory);
+}
+
+/* Cream bands and the navy footer look the same in both modes. */
+[data-theme="light"] .site :is(.bg-ivory, .on-navy) {
+  --color-graphite: #0a2342;
+  --color-ivory: #f5f3ed;
+  --color-gold: #b5812e;
+}
+
+.logo-light,
+[data-theme="light"] .logo-dark {
+  display: none;
+}
+
+[data-theme="light"] .logo-light {
+  display: block;
+}
+
+[data-theme="light"] .theme-moon,
+.theme-sun {
+  display: block;
+}
+
+.theme-moon,
+[data-theme="light"] .theme-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-moon {
+  display: block;
+}
+
+/* Staff area building blocks, so every admin screen looks the same. */
+@layer components {
+  .admin-title {
+    @apply font-heading text-2xl font-semibold tracking-tight text-graphite sm:text-3xl;
+  }
+  .admin-card {
+    @apply rounded-2xl border border-graphite/8 bg-white shadow-[0_1px_2px_rgb(10_35_66/0.04),0_8px_24px_-12px_rgb(10_35_66/0.12)];
+  }
+  .admin-card-title {
+    @apply text-base font-semibold tracking-tight text-graphite;
+  }
+  .admin-field {
+    @apply rounded-lg border border-graphite/20 bg-white px-3 py-2.5 text-sm text-graphite transition-colors hover:border-graphite/40 focus-visible:border-graphite focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-gold/35;
+  }
+  .admin-btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-sm font-semibold text-graphite shadow-sm transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite disabled:cursor-default disabled:opacity-60;
+  }
+  .admin-btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-graphite/15 bg-white px-4 py-2.5 text-sm font-medium text-graphite shadow-sm transition hover:border-graphite/40 hover:bg-graphite/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite disabled:cursor-default disabled:opacity-60;
+  }
+  .admin-table thead tr {
+    @apply border-b border-graphite/10 text-xs font-medium text-graphite/65;
+  }
+  .admin-table tbody tr {
+    @apply border-b border-graphite/8 transition-colors last:border-0 hover:bg-graphite/[0.025];
+  }
+  .admin-table :is(th, td) {
+    @apply px-4 py-3.5;
+  }
+  details.admin-card > summary {
+    @apply -m-4 rounded-2xl p-4 hover:bg-graphite/[0.025];
+  }
+  details.admin-card[open] > summary {
+    @apply mb-0 rounded-b-none border-b border-graphite/8;
+  }
+}

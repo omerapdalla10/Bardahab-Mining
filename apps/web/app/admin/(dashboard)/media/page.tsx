@@ -65,28 +65,30 @@ export default function MediaPage() {
 
   return (
     <div>
-      <h1 className="font-heading text-2xl font-semibold">Media</h1>
+      <h1 className="admin-title">Media</h1>
 
-      <form onSubmit={handleUpload} className="mt-4 space-y-2 rounded-sm border border-graphite/15 bg-white p-4">
+      <form onSubmit={handleUpload} className="mt-4 space-y-2 admin-card p-4">
         <h2 className="font-medium">Upload a file</h2>
         {error && <p className="text-sm text-red-700">{error}</p>}
-        <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+        <input ref={fileInput} aria-label="File" className="max-w-full" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
         <input
+          aria-label="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Title"
-          className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+          className="w-full admin-field"
         />
         <input
+          aria-label="Text description"
           value={altText}
           onChange={(e) => setAltText(e.target.value)}
-          placeholder="Text description (required for images, CMS-04)"
-          className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+          placeholder="Text description (required for images)"
+          className="w-full admin-field"
         />
         <button
           type="submit"
           disabled={busy}
-          className="rounded-sm bg-gold px-3 py-1.5 text-sm font-medium text-graphite disabled:opacity-60"
+          className="admin-btn"
         >
           {busy ? "Uploading…" : "Upload"}
         </button>
@@ -94,7 +96,7 @@ export default function MediaPage() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {media.map((m) => (
-          <div key={m._id} className="rounded-sm border border-graphite/15 bg-white p-3">
+          <div key={m._id} className="admin-card p-3">
             {m.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={m.url} alt={m.altText ?? ""} className="h-32 w-full rounded-sm object-cover" />
@@ -102,7 +104,7 @@ export default function MediaPage() {
               <div className="flex h-32 items-center justify-center rounded-sm bg-ivory text-sm">PDF</div>
             )}
             <p className="mt-2 truncate text-sm font-medium">{m.title}</p>
-            <p className="text-xs text-graphite/60">{m.altText ?? "No description"}</p>
+            <p className="text-xs text-graphite/80">{m.altText ?? "No description"}</p>
             <button type="button" onClick={() => remove(m._id)} className="mt-2 text-xs text-red-700 underline">
               Delete
             </button>

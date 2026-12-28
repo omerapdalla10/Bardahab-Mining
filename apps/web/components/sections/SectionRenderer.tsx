@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import type { ContactSettings, PageSection } from "@bardahab/shared";
+import { pageText, type ContactSettings, type Page, type PageSection } from "@bardahab/shared";
+import { Container } from "../ui/Container";
 import { CommodityList } from "./CommodityList";
 import { ContactPanel } from "./ContactPanel";
 import { Division } from "./Division";
@@ -17,15 +18,18 @@ import { ValueList } from "./ValueList";
 export function SectionRenderer({
   section,
   contactSettings,
+  page,
 }: {
   section: PageSection;
   contactSettings: ContactSettings;
+  page: Page;
 }) {
+  const t = pageText(page.slug || "home", page.content);
   switch (section.type) {
     case "hero":
-      return <Hero section={section} />;
+      return <Hero section={section} image={t.image("hero.image")} />;
     case "pillars":
-      return <Pillars section={section} />;
+      return <Pillars section={section} text={t} />;
     case "richText":
       return <RichText section={section} />;
     case "twoColumn":
@@ -46,9 +50,13 @@ export function SectionRenderer({
       return <ContactPanel contactSettings={contactSettings} />;
     case "inquiryForm":
       return (
-        <Suspense fallback={null}>
-          <InquiryForm />
-        </Suspense>
+        <section className="bg-ivory py-16">
+          <Container className="max-w-3xl">
+            <Suspense fallback={null}>
+              <InquiryForm content={page.content} />
+            </Suspense>
+          </Container>
+        </section>
       );
     case "team":
       return <Team section={section} />;

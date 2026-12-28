@@ -1,7 +1,9 @@
 @theme {
   /* Brand colors — SRS 7.7 / design doc §3. Change here, updates everywhere. */
-  --color-graphite: #292d32;
-  --color-gold: #d4af37;
+  /* Dark brand color: the navy from the logo, chosen by Bardahab in place of
+     the SRS charcoal. The token keeps its name. */
+  --color-graphite: #0a2342;
+  --color-gold: #b5812e;
   --color-ivory: #f5f3ed;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

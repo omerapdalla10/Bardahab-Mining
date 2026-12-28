@@ -46,29 +46,29 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="max-w-xl">
-      <h1 className="font-heading text-2xl font-semibold">Settings</h1>
-      <p className="mt-1 text-sm text-graphite/60">
-        Contact details, hours and desk routing (CMS-08) — no developer needed.
+    <div className="max-w-4xl">
+      <h1 className="admin-title">Settings</h1>
+      <p className="mt-1 text-sm text-graphite/80">
+        Contact details, hours and desk routing. Changes show on the public site.
       </p>
 
       {message && <p className="mt-3 rounded-sm border border-graphite/20 bg-white p-3 text-sm">{message}</p>}
 
-      <div className="mt-4 space-y-3 rounded-sm border border-graphite/15 bg-white p-4">
+      <div className="admin-card mt-5 grid items-end gap-4 p-6 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-graphite/80">Company name</span>
           <input
             value={settings.companyName}
             onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-graphite/80">Street address (D-1 — leave blank until confirmed)</span>
+          <span className="mb-1 block text-sm font-medium text-graphite/80">Street address (leave blank until confirmed)</span>
           <input
             value={settings.streetAddress ?? ""}
             onChange={(e) => setSettings({ ...settings, streetAddress: e.target.value || null })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
         <label className="block">
@@ -76,7 +76,7 @@ export default function SettingsPage() {
           <input
             value={settings.city}
             onChange={(e) => setSettings({ ...settings, city: e.target.value })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
         <label className="block">
@@ -86,7 +86,7 @@ export default function SettingsPage() {
           <input
             value={settings.phone ?? ""}
             onChange={(e) => setSettings({ ...settings, phone: e.target.value || null })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
         <label className="block">
@@ -94,7 +94,7 @@ export default function SettingsPage() {
           <input
             value={settings.hours}
             onChange={(e) => setSettings({ ...settings, hours: e.target.value })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
         <label className="block">
@@ -102,11 +102,11 @@ export default function SettingsPage() {
           <input
             value={settings.mapUrl ?? ""}
             onChange={(e) => setSettings({ ...settings, mapUrl: e.target.value || null })}
-            className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-full admin-field"
           />
         </label>
 
-        <h2 className="pt-2 font-medium">Desks</h2>
+        <h2 className="admin-card-title border-t border-graphite/10 pt-4 sm:col-span-2">Desks</h2>
         {(["general", "trading", "projects"] as const).map((desk) => (
           <label key={desk} className="block">
             <span className="mb-1 block text-sm font-medium capitalize text-graphite/80">{desk}</span>
@@ -114,12 +114,12 @@ export default function SettingsPage() {
               type="email"
               value={settings.desks[desk]}
               onChange={(e) => setSettings({ ...settings, desks: { ...settings.desks, [desk]: e.target.value } })}
-              className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+              className="w-full admin-field"
             />
           </label>
         ))}
 
-        <h2 className="pt-2 font-medium">Inquiry routing</h2>
+        <h2 className="admin-card-title border-t border-graphite/10 pt-4 sm:col-span-2">Inquiry routing</h2>
         {AREAS_OF_INTEREST.map((area) => (
           <label key={area} className="block">
             <span className="mb-1 block text-sm font-medium text-graphite/80">{AREA_LABELS[area]}</span>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
                   routing: { ...settings.routing, [area]: e.target.value as "general" | "trading" | "projects" },
                 })
               }
-              className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm capitalize"
+              className="w-full admin-field capitalize"
             >
               {(["general", "trading", "projects"] as const).map((desk) => (
                 <option key={desk} value={desk}>
@@ -144,14 +144,14 @@ export default function SettingsPage() {
 
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-graphite/80">
-            Inquiry submissions allowed per hour, per visitor (INQ-11)
+            Inquiry submissions allowed per hour, per visitor
           </span>
           <input
             type="number"
             min={1}
             value={settings.submissionLimitPerHour}
             onChange={(e) => setSettings({ ...settings, submissionLimitPerHour: Number(e.target.value) })}
-            className="w-32 rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+            className="w-32 admin-field"
           />
         </label>
 
@@ -159,7 +159,7 @@ export default function SettingsPage() {
           type="button"
           onClick={save}
           disabled={busy}
-          className="rounded-sm bg-gold px-4 py-1.5 text-sm font-medium text-graphite disabled:opacity-60"
+          className="admin-btn justify-self-start sm:col-span-2"
         >
           {busy ? "Saving…" : "Save"}
         </button>

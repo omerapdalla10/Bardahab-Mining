@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pageContentValuesSchema } from "./page-fields.js";
 
 /**
  * Rich text is structured JSON — paragraphs, headings, lists, bold, italic, links only.
@@ -102,6 +103,7 @@ export const projectSchema = z.object({
   summary: z.string(),
   date: z.string(),
   mediaUrl: z.string().optional(),
+  mediaAlt: z.string().optional(),
 });
 export const projectListSectionSchema = z.object({
   type: z.literal("projectList"),
@@ -163,6 +165,7 @@ export const pageSchema = z.object({
   seoTitle: z.string(),
   seoDescription: z.string(),
   socialImage: z.string().optional(),
+  content: pageContentValuesSchema.optional(),
   sections: z.array(pageSectionSchema),
 });
 export type Page = z.infer<typeof pageSchema>;

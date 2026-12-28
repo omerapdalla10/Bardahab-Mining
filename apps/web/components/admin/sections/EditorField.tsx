@@ -14,5 +14,5 @@ export function EditorField({
 }
 
 export const inputClass =
-  "w-full rounded-sm border border-graphite/30 bg-white px-2 py-1.5 text-sm";
+  "w-full admin-field";
 export const textareaClass = `${inputClass} min-h-20`;

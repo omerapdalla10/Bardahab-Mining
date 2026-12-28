@@ -11,30 +11,32 @@ export function CommodityList({
   const commodities = section.commodities.filter((c) => c.visible).sort((a, b) => a.order - b.order);
 
   return (
-    <section className="bg-ivory py-12">
+    <section className="bg-ivory py-16">
       <Container>
         {section.heading && <SectionHeading tone="onIvory">{section.heading}</SectionHeading>}
         {section.intro && <p className="mt-3 max-w-3xl text-graphite">{section.intro}</p>}
 
         {/* Desktop: table. MIN-02 — no sideways scrolling, so it stacks below instead. */}
         <table className="mt-6 hidden w-full border-collapse text-left md:table">
-          <thead>
+          <thead className="bg-graphite text-ivory">
             <tr className="border-b-2 border-gold">
-              <th scope="col" className="py-3 pr-4 font-heading text-graphite">
+              <th scope="col" className="p-4 font-heading">
                 Commodity Category
               </th>
-              <th scope="col" className="py-3 font-heading text-graphite">
+              <th scope="col" className="p-4 font-heading">
                 Specifications &amp; Target Products
               </th>
-              <th scope="col" className="py-3 pl-4" />
+              <th scope="col" className="p-4">
+                <span className="sr-only">Action</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {commodities.map((commodity) => (
               <tr key={commodity.slug} className="border-b border-gold/30 align-top">
-                <td className="py-4 pr-4 font-medium text-graphite">{commodity.category}</td>
-                <td className="py-4 text-graphite">{commodity.specifications}</td>
-                <td className="py-4 pl-4">
+                <td className="p-4 font-medium text-graphite">{commodity.category}</td>
+                <td className="p-4 leading-relaxed text-graphite">{commodity.specifications}</td>
+                <td className="p-4">
                   <Button
                     href={`/contact?area=offtake&category=${encodeURIComponent(commodity.category)}#inquiry`}
                     variant="primary"

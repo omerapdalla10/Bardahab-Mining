@@ -9,26 +9,39 @@ const areaLabelByInquiryArea = {
 } as const;
 
 export function Division({ section }: { section: Extract<PageSection, { type: "division" }> }) {
+  // A division's own page already shows its title in the page header.
+  const single = section.divisions.length === 1;
+
   return (
-    <section className="bg-graphite py-12">
+    <section className="bg-ivory py-16">
       <Container>
-        <div className="space-y-12">
+        <div className="space-y-6">
           {section.divisions.map((division, index) => (
-            <div key={division.slug} id={division.slug} className="scroll-mt-24 border-t border-gold/20 pt-8 first:border-t-0 first:pt-0">
-              <div className="flex items-baseline gap-3">
-                <span className="font-heading text-gold">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="font-heading text-2xl font-semibold text-gold">{division.title}</h3>
-                {division.note && (
-                  <span className="rounded-sm border border-gold px-2 py-0.5 text-xs font-medium uppercase tracking-wide text-gold">
-                    {division.note}
-                  </span>
-                )}
-              </div>
-              <p className="mt-4 max-w-3xl text-ivory">{division.body}</p>
-              <div className="mt-5">
-                <Button href={`/contact?area=${division.inquiryArea}#inquiry`} variant="secondary">
-                  Inquire about {areaLabelByInquiryArea[division.inquiryArea]}
-                </Button>
+            <div
+              key={division.slug}
+              id={division.slug}
+              className={`scroll-mt-24 grid gap-4 border-l-4 border-gold bg-graphite/5 p-6 text-graphite sm:p-10 ${single ? "" : "md:grid-cols-[5rem_1fr]"}`}
+            >
+              {!single && (
+                <span aria-hidden="true" className="font-heading text-4xl">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              )}
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {!single && <h2 className="font-heading text-2xl font-semibold sm:text-3xl">{division.title}</h2>}
+                  {division.note && (
+                    <span className="rounded-sm bg-graphite px-2 py-1 text-xs font-medium uppercase tracking-wide text-gold">
+                      {division.note}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-4 max-w-3xl leading-relaxed">{division.body}</p>
+                <div className="mt-6">
+                  <Button href={`/contact?area=${division.inquiryArea}#inquiry`} variant="outlineDark">
+                    Inquire about {areaLabelByInquiryArea[division.inquiryArea]}
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

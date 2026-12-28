@@ -1,4 +1,5 @@
 import type { PageSection } from "@bardahab/shared";
+import { ListControls } from "../ListControls";
 import { EditorField, inputClass, textareaClass } from "./EditorField";
 
 type ValueList = Extract<PageSection, { type: "valueList" }>;
@@ -35,8 +36,18 @@ export function ValueListEditor({ section, onChange }: { section: ValueList; onC
               />
             </EditorField>
           </div>
+          <div className="mt-2">
+            <ListControls items={section.values} index={i} name="card" onChange={(values) => onChange({ ...section, values })} />
+          </div>
         </div>
       ))}
+      <button
+        type="button"
+        onClick={() => onChange({ ...section, values: [...section.values, { title: "New card", body: "Description" }] })}
+        className="admin-btn-secondary"
+      >
+        + Add card
+      </button>
     </div>
   );
 }

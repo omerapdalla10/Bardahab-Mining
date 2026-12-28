@@ -2,7 +2,7 @@
 
 Monorepo for the corporate website: `apps/web` (Next.js), `apps/api` (Express), `packages/shared` (Zod schemas and types used by both).
 
-See `docs/` for the SRS and system design documents this build follows.
+The API is described in `docs/openapi.json`. The SRS and system design documents are held by Bardahab, outside this repository.
 
 ## Stage 1 — Foundation
 
@@ -21,6 +21,12 @@ npm run typecheck
 npm test            # API tests, temporary database
 npm run test:e2e    # builds, then browser tests in installed Chrome and Edge
 ```
+
+## Editing the website
+
+Sign in at `/admin`. Each page has its own entry in the menu: change the text, pictures or sections, then **Publish**. Menu names, logos and footer links are under **Header & footer**; address, phone and desk emails under **Settings**.
+
+Wording that is not part of a section is listed in `packages/shared/src/page-fields.ts`. To make a new text editable, add it there and read it in the component.
 
 ## Before going live
 

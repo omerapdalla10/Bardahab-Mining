@@ -6,10 +6,10 @@ export function ContactPanel({ contactSettings }: { contactSettings: ContactSett
   const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : null;
 
   return (
-    <section className="bg-ivory py-12">
+    <section className="bg-ivory py-16">
       <Container>
-        <div className="grid gap-8 sm:grid-cols-2">
-          <div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="border-t-4 border-gold bg-graphite/5 p-7">
             <h2 className="font-heading text-xl font-semibold text-graphite">
               Corporate Headquarters &amp; Desks
             </h2>
@@ -36,8 +36,8 @@ export function ContactPanel({ contactSettings }: { contactSettings: ContactSett
             )}
           </div>
 
-          <div>
-            <h3 className="font-heading text-xl font-semibold text-graphite">Desks</h3>
+          <div className="border-t-4 border-gold bg-graphite/5 p-7">
+            <h2 className="font-heading text-xl font-semibold text-graphite">Desks</h2>
             <ul className="mt-3 space-y-2 text-graphite">
               <li>
                 <span className="font-medium">General Inquiries:</span>{" "}

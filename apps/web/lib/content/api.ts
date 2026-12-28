@@ -1,5 +1,7 @@
 import type { Page } from "@bardahab/shared";
-import type { ContactSettings } from "@bardahab/shared";
+import type { ContactSettings, PageSection } from "@bardahab/shared";
+
+type Project = Extract<PageSection, { type: "projectList" }>["projects"][number];
 
 const API_URL = process.env.API_URL ?? "http://localhost:4000/api";
 // CMS-02: published changes appear within 5 minutes — Next.js serves the
@@ -38,6 +40,11 @@ export async function getCommodities(
   );
   if (!result) return fallback;
   return result.commodities.map((c) => ({ ...c, visible: true }));
+}
+
+export async function getProjects(): Promise<Project[]> {
+  const result = await fetchJson<{ projects: Project[] } | null>("/projects", "projects", null);
+  return result?.projects ?? [];
 }
 
 export async function getContactSettings(fallback: ContactSettings): Promise<ContactSettings> {

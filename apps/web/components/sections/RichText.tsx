@@ -30,13 +30,15 @@ function Node({ node }: { node: RichTextNode }) {
 
 export function RichText({ section }: { section: Extract<PageSection, { type: "richText" }> }) {
   return (
-    <section className="bg-graphite py-12">
-      <Container className="max-w-3xl text-ivory">
+    <section className="bg-graphite py-14">
+      <Container className="text-lg leading-relaxed text-ivory">
+        <div className="max-w-3xl">
         {section.heading && <SectionHeading>{section.heading}</SectionHeading>}
         <div className={section.heading ? "mt-4" : ""}>
           {section.body.map((node, i) => (
             <Node key={i} node={node} />
           ))}
+        </div>
         </div>
       </Container>
     </section>

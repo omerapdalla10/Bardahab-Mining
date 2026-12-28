@@ -76,13 +76,13 @@ export default function CommoditiesPage() {
 
   return (
     <div>
-      <h1 className="font-heading text-2xl font-semibold">Mineral Portfolio</h1>
+      <h1 className="admin-title">Mineral Portfolio</h1>
 
       <div className="mt-4 space-y-4">
         {commodities.map((c, i) => (
-          <div key={c._id} className="rounded-sm border border-graphite/15 bg-white p-4">
+          <div key={c._id} className="admin-card p-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs text-graphite/50">/{c.slug}</p>
+              <p className="text-xs text-graphite/80">/{c.slug}</p>
               <div className="flex items-center gap-2 text-sm">
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="disabled:opacity-30">
                   ↑
@@ -112,7 +112,7 @@ export default function CommoditiesPage() {
               <input
                 defaultValue={c.draft.category}
                 onBlur={(e) => updateDraft(c._id, { category: e.target.value })}
-                className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+                className="w-full admin-field"
               />
             </label>
             <label className="mt-2 block">
@@ -120,15 +120,15 @@ export default function CommoditiesPage() {
               <textarea
                 defaultValue={c.draft.specifications}
                 onBlur={(e) => updateDraft(c._id, { specifications: e.target.value })}
-                className="min-h-20 w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+                className="min-h-20 w-full admin-field"
               />
             </label>
-            {!c.published && <p className="mt-2 text-xs text-graphite/50">Never published — not visible on the public site yet.</p>}
+            {!c.published && <p className="mt-2 text-xs text-graphite/80">Never published — not visible on the public site yet.</p>}
           </div>
         ))}
       </div>
 
-      <form onSubmit={addCommodity} className="mt-6 space-y-2 rounded-sm border border-graphite/15 bg-white p-4">
+      <form onSubmit={addCommodity} className="mt-6 space-y-2 admin-card p-4">
         <h2 className="font-medium">Add a category</h2>
         {error && <p className="text-sm text-red-700">{error}</p>}
         <input
@@ -136,23 +136,23 @@ export default function CommoditiesPage() {
           onChange={(e) => setNewSlug(e.target.value)}
           placeholder="slug-like-this"
           required
-          className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+          className="w-full admin-field"
         />
         <input
           value={newCategory}
           onChange={(e) => setNewCategory(e.target.value)}
           placeholder="Category name"
           required
-          className="w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+          className="w-full admin-field"
         />
         <textarea
           value={newSpecs}
           onChange={(e) => setNewSpecs(e.target.value)}
           placeholder="Specifications"
           required
-          className="min-h-20 w-full rounded-sm border border-graphite/30 px-2 py-1.5 text-sm"
+          className="min-h-20 w-full admin-field"
         />
-        <button type="submit" className="rounded-sm bg-gold px-3 py-1.5 text-sm font-medium text-graphite">
+        <button type="submit" className="admin-btn">
           Add
         </button>
       </form>

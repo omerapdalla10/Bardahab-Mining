@@ -13,6 +13,19 @@ export const pagesRouter = Router();
 // this router's own routes.
 const guard = [requireSession, requireRole("editor", "administrator")] as const;
 
+/**
+ * "site" holds the header and footer. It is not part of the first-time seed, so
+ * databases made before it existed get it the first time someone opens it.
+ */
+async function createSiteSettingsPage() {
+  const content = { seoTitle: "Header & footer", seoDescription: "Words and logos shown on every page.", sections: [] };
+  await Page.updateOne(
+    { slug: "site", locale: "en" },
+    { $setOnInsert: { slug: "site", locale: "en", menuLabel: "Header & footer", draft: content, published: null } },
+    { upsert: true },
+  );
+}
+
 pagesRouter.get("/pages", ...guard, async (_req, res, next) => {
   try {
     const pages = await Page.find({}, { draft: 0 }).sort({ slug: 1 });
@@ -24,6 +37,7 @@ pagesRouter.get("/pages", ...guard, async (_req, res, next) => {
 
 pagesRouter.get("/pages/:slug", ...guard, async (req, res, next) => {
   try {
+    if (req.params.slug === "site") await createSiteSettingsPage();
     const page = await Page.findOne({ slug: req.params.slug, locale: "en" });
     if (!page) {
       res.status(404).json({ error: { code: "NOT_FOUND", message: "No such page.", requestId: req.id } });
@@ -39,8 +53,13 @@ pagesRouter.patch("/pages/:slug", ...guard, async (req, res, next) => {
   try {
     const parsed = updatePageDraftSchema.safeParse(req.body);
     if (!parsed.success) {
+      const where = parsed.error.issues[0]?.path.join(" › ");
       res.status(422).json({
-        error: { code: "VALIDATION_FAILED", message: "Check the page sections.", requestId: req.id },
+        error: {
+          code: "VALIDATION_FAILED",
+          message: `Check this field: ${where}. Links must start with "/" or "https://".`,
+          requestId: req.id,
+        },
       });
       return;
     }

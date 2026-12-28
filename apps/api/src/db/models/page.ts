@@ -8,6 +8,8 @@ export interface PageContent {
   // here (Zod at the API layer) — stored as Mixed since Mongoose's own
   // typing can't express the discriminated union.
   sections: unknown[];
+  // Words and pictures outside the sections (shared/page-fields.ts).
+  content?: Record<string, unknown>;
 }
 
 export interface PageDoc {
@@ -28,6 +30,7 @@ const pageContentSchema = new Schema<PageContent>(
     seoDescription: { type: String, required: true },
     socialImage: { type: String },
     sections: { type: [Schema.Types.Mixed], required: true, default: [] },
+    content: { type: Schema.Types.Mixed },
   },
   { _id: false },
 );

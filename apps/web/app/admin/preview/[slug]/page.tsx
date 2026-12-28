@@ -1,7 +1,10 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import type { Page, PageSection } from "@bardahab/shared";
+import type { Page, PageContentValues, PageSection } from "@bardahab/shared";
 import { PageView } from "@/components/PageView";
+import { getPage } from "@/lib/content/api";
+import { homePage } from "@/lib/content/pages/index";
+import { withProjects } from "@/lib/content/with-projects";
 
 const API_URL = process.env.API_URL ?? "http://localhost:4000/api";
 
@@ -10,6 +13,10 @@ interface CommodityDoc {
   order: number;
   visible: boolean;
   draft: { category: string; specifications: string };
+}
+
+interface ProjectDoc {
+  draft: { title: string; status: string; summary: string; date: string; mediaId: string | null };
 }
 
 /** CMS-02: the saved draft as a visitor would see it. The API checks the session and role. */
@@ -25,7 +32,10 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
   }
 
   const { page } = await adminGet<{
-    page: { menuLabel: string; draft: { seoTitle: string; seoDescription: string; sections: PageSection[] } };
+    page: {
+      menuLabel: string;
+      draft: { seoTitle: string; seoDescription: string; content?: PageContentValues; sections: PageSection[] };
+    };
   }>(`/pages/${encodeURIComponent(slug)}`);
 
   let sections = page.draft.sections;
@@ -35,14 +45,32 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug: 
     sections = sections.map((s) => (s.type === "commodityList" ? { ...s, commodities: drafts } : s));
   }
 
-  const preview: Page = { ...page.draft, sections, slug: slug === "home" ? "" : slug, menuLabel: page.menuLabel };
+  let preview: Page = { ...page.draft, sections, slug: slug === "home" ? "" : slug, menuLabel: page.menuLabel };
+  if (slug === "operations") {
+    const [{ projects }, { media }] = await Promise.all([
+      adminGet<{ projects: ProjectDoc[] }>("/projects"),
+      adminGet<{ media: { _id: string; url: string; altText: string | null }[] }>("/media"),
+    ]);
+    preview = withProjects(
+      preview,
+      projects.map(({ draft }) => {
+        const image = media.find((m) => m._id === draft.mediaId);
+        return { ...draft, mediaUrl: image?.url, mediaAlt: image?.altText ?? undefined };
+      }),
+    );
+  }
 
   return (
     <>
       <p role="status" className="bg-ivory px-4 py-2 text-center text-sm font-medium text-graphite">
         Draft preview. Visitors cannot see this. The inquiry form here sends real inquiries.
       </p>
-      <PageView page={preview} />
+      {slug === "site" ? (
+        // The header and footer draft, shown around the published home page.
+        <PageView page={await getPage("home", homePage)} siteContent={page.draft.content ?? {}} />
+      ) : (
+        <PageView page={preview} />
+      )}
     </>
   );
 }

@@ -56,9 +56,9 @@ export default function UsersPage() {
 
   return (
     <div>
-      <h1 className="font-heading text-2xl font-semibold">Users</h1>
+      <h1 className="admin-title">Users</h1>
 
-      <form onSubmit={handleInvite} className="mt-4 flex flex-wrap items-end gap-3">
+      <form onSubmit={handleInvite} className="admin-card mt-5 flex flex-wrap items-end gap-3 p-5">
         <div>
           <label htmlFor="name" className="block text-sm">
             Name
@@ -68,7 +68,7 @@ export default function UsersPage() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="rounded-sm border border-graphite/30 bg-white px-2 py-1.5 text-sm"
+            className="admin-field"
           />
         </div>
         <div>
@@ -81,7 +81,7 @@ export default function UsersPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-sm border border-graphite/30 bg-white px-2 py-1.5 text-sm"
+            className="admin-field"
           />
         </div>
         <div>
@@ -92,7 +92,7 @@ export default function UsersPage() {
             id="role"
             value={role}
             onChange={(e) => setRole(e.target.value as StaffRole)}
-            className="rounded-sm border border-graphite/30 bg-white px-2 py-1.5 text-sm"
+            className="admin-field"
           >
             {STAFF_ROLES.map((r) => (
               <option key={r} value={r}>
@@ -104,15 +104,15 @@ export default function UsersPage() {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-sm bg-gold px-4 py-1.5 text-sm font-medium text-graphite disabled:opacity-60"
+          className="admin-btn"
         >
           {busy ? "Sending…" : "Invite"}
         </button>
       </form>
       {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
 
-      <div className="mt-6 overflow-x-auto rounded-sm border border-graphite/15 bg-white">
-        <table className="w-full text-left text-sm">
+      <div className="mt-6 admin-card overflow-x-auto">
+        <table className="admin-table w-full text-left text-sm">
           <thead>
             <tr className="border-b border-graphite/15">
               <th className="p-3">Name</th>

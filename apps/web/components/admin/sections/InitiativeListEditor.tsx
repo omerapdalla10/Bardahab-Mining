@@ -1,4 +1,5 @@
 import type { PageSection } from "@bardahab/shared";
+import { ListControls } from "../ListControls";
 import { EditorField, inputClass, textareaClass } from "./EditorField";
 
 type InitiativeList = Extract<PageSection, { type: "initiativeList" }>;
@@ -53,8 +54,18 @@ export function InitiativeListEditor({
               />
             </EditorField>
           </div>
+          <div className="mt-2">
+            <ListControls items={section.initiatives} index={i} name="initiative" onChange={(initiatives) => onChange({ ...section, initiatives })} />
+          </div>
         </div>
       ))}
+      <button
+        type="button"
+        onClick={() => onChange({ ...section, initiatives: [...section.initiatives, { title: "New initiative", body: "Description" }] })}
+        className="admin-btn-secondary"
+      >
+        + Add initiative
+      </button>
     </div>
   );
 }

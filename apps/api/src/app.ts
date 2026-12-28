@@ -41,7 +41,13 @@ export function createApp() {
   app.use(cookieParser());
 
   // TEC-06 (dev only): local disk stand-in for cloud file storage.
-  app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
+  app.use(
+    "/uploads",
+    // Helmet's default would stop the website, on another origin, showing these.
+    express.static(path.resolve(process.cwd(), "uploads"), {
+      setHeaders: (res) => res.setHeader("Cross-Origin-Resource-Policy", "cross-origin"),
+    }),
+  );
 
   app.use("/api", healthRouter);
   app.use("/api", inquiriesRouter);

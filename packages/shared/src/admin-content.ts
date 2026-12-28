@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { AREAS_OF_INTEREST } from "./constants.js";
 import { pageSectionSchema } from "./sections.js";
+import { pageContentValuesSchema } from "./page-fields.js";
 
 export const updatePageDraftSchema = z.object({
   seoTitle: z.string().trim().min(1).max(200),
   seoDescription: z.string().trim().min(1).max(300),
   socialImage: z.union([z.string().regex(/^https?:\/\//).max(500), z.literal("")]).optional(),
   sections: z.array(pageSectionSchema),
+  content: pageContentValuesSchema.optional(),
 });
 
 export const commodityContentSchema = z.object({

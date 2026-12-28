@@ -7,16 +7,25 @@ type DivisionInquiryArea = Division["divisions"][number]["inquiryArea"];
 
 const INQUIRY_AREAS: DivisionInquiryArea[] = ["gold-supply", "offtake", "partnership"];
 
-export function DivisionEditor({ section, onChange }: { section: Division; onChange: (next: Division) => void }) {
+export function DivisionEditor({
+  section,
+  onChange,
+  only,
+}: {
+  section: Division;
+  onChange: (next: Division) => void;
+  /** Show one division, for its own screen. */
+  only?: string;
+}) {
   function updateDivision(index: number, patch: Partial<Division["divisions"][number]>) {
     onChange({ ...section, divisions: section.divisions.map((d, i) => (i === index ? { ...d, ...patch } : d)) });
   }
 
   return (
     <div className="space-y-4">
-      {section.divisions.map((division, i) => (
+      {section.divisions.map((division, i) => only && division.slug !== only ? null : (
         <div key={division.slug} className="rounded-sm border border-graphite/15 p-3">
-          <p className="text-xs text-graphite/50">Anchor: #{division.slug}</p>
+          <p className="text-xs text-graphite/70">Page address: /our-business/{division.slug}</p>
           <EditorField label="Title">
             <input
               value={division.title}

@@ -22,9 +22,9 @@ export default function PagesListPage() {
 
   return (
     <div>
-      <h1 className="font-heading text-2xl font-semibold">Pages</h1>
-      <div className="mt-4 overflow-x-auto rounded-sm border border-graphite/15 bg-white">
-        <table className="w-full text-left text-sm">
+      <h1 className="admin-title">Pages</h1>
+      <div className="mt-4 admin-card overflow-x-auto">
+        <table className="admin-table w-full text-left text-sm">
           <thead>
             <tr className="border-b border-graphite/15">
               <th className="p-3">Page</th>

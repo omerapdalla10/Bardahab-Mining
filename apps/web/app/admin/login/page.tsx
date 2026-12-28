@@ -29,9 +29,12 @@ export default function AdminLoginPage() {
       const result = await apiFetch<
         | { step: "totp_setup"; setupToken: string; qrCodeDataUrl: string; secretForManualEntry: string }
         | { step: "totp_code"; challengeToken: string }
+        | { step: "signed_in" }
       >("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
 
-      if (result.step === "totp_setup") {
+      if (result.step === "signed_in") {
+        router.replace("/admin");
+      } else if (result.step === "totp_setup") {
         setStep({ kind: "totp_setup", ...result });
       } else {
         setStep({ kind: "totp_code", challengeToken: result.challengeToken });
@@ -83,11 +86,11 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-graphite px-4">
       <div className="w-full max-w-sm">
         <Image
-          src="/brand/logo-on-graphite.jpg"
+          src="/brand/logo.png"
           alt="Bardahab Mining Corporation"
-          width={220}
-          height={55}
-          className="mx-auto h-10 w-auto"
+          width={720}
+          height={210}
+          className="mx-auto h-16 w-auto"
         />
 
         <div className="mt-8 rounded-sm border border-gold/20 bg-graphite p-6">

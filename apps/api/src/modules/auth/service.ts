@@ -43,7 +43,8 @@ async function registerFailedAttempt(user: UserHydrated): Promise<void> {
 
 export type LoginResult =
   | { step: "totp_setup"; setupToken: string; qrCodeDataUrl: string; secretForManualEntry: string }
-  | { step: "totp_code"; challengeToken: string };
+  | { step: "totp_code"; challengeToken: string }
+  | { step: "signed_in"; sessionToken: string };
 
 /** Step 1: email + password. USR-04: 5 failures in 15 min locks for 15 min. */
 export async function loginWithPassword(email: string, password: string): Promise<LoginResult> {
@@ -71,6 +72,15 @@ export async function loginWithPassword(email: string, password: string): Promis
 
   user.failedAttempts = 0;
   await user.save();
+
+  // ADMIN_2FA=off skips the authenticator code. Any other value keeps it on.
+  if (process.env.ADMIN_2FA === "off") {
+    user.lastSignInAt = new Date();
+    await user.save();
+    const { token } = await createSessionToken(String(user._id), "session");
+    await recordActivity({ userId: String(user._id), userEmail: user.email, action: "sign_in" });
+    return { step: "signed_in", sessionToken: token };
+  }
 
   if (!user.totpSecretEncrypted) {
     const secret = generateTotpSecret();

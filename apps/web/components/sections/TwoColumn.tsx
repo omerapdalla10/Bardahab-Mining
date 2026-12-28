@@ -5,11 +5,11 @@ export function TwoColumn({ section }: { section: Extract<PageSection, { type: "
   return (
     <section className="bg-graphite py-12">
       <Container>
-        <div className="grid gap-8 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {[section.left, section.right].map((col) => (
-            <div key={col.heading}>
-              <h3 className="font-heading text-xl font-semibold text-gold">{col.heading}</h3>
-              <p className="mt-3 text-ivory">{col.body}</p>
+            <div key={col.heading} className="border border-gold/30 border-t-4 border-t-gold p-7 sm:p-9">
+              <h2 className="font-heading text-2xl font-semibold text-gold">{col.heading}</h2>
+              <p className="mt-4 leading-relaxed text-ivory">{col.body}</p>
             </div>
           ))}
         </div>

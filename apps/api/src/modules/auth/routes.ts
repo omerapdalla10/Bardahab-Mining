@@ -43,6 +43,12 @@ authRouter.post("/auth/login", async (req, res, next) => {
       return;
     }
     const result = await loginWithPassword(parsed.data.email, parsed.data.password);
+    if (result.step === "signed_in") {
+      // The token goes only in the cookie, never in the response body.
+      setSessionCookie(res, result.sessionToken, SESSION_MAX_AGE_MS);
+      res.status(200).json({ step: result.step });
+      return;
+    }
     res.status(200).json(result);
   } catch (err) {
     if (err instanceof AuthError) {

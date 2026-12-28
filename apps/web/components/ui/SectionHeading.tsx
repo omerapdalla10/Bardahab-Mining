@@ -9,6 +9,9 @@ export function SectionHeading({
   // are graphite, with gold kept for decorative lines only.
   const color = tone === "onIvory" ? "text-graphite" : "text-gold";
   return (
-    <h2 className={`font-heading text-2xl font-semibold sm:text-3xl ${color}`}>{children}</h2>
+    <h2 className={`font-heading text-2xl font-semibold sm:text-3xl ${color}`}>
+      {children}
+      <span aria-hidden="true" className="mt-3 block h-0.5 w-12 bg-gold" />
+    </h2>
   );
 }

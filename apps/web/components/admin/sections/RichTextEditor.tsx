@@ -23,6 +23,7 @@ function NodeEditor({
     <div className="rounded-sm border border-graphite/15 p-3">
       <div className="flex items-center justify-between">
         <select
+          aria-label="Block type"
           value={node.type}
           onChange={(e) => onChange(emptyNode(e.target.value as RichTextNode["type"]))}
           className="rounded-sm border border-graphite/30 px-2 py-1 text-xs"
@@ -40,6 +41,7 @@ function NodeEditor({
       <div className="mt-2">
         {node.type === "paragraph" && (
           <textarea
+            aria-label="Paragraph text"
             value={node.text ?? ""}
             onChange={(e) => onChange({ ...node, text: e.target.value })}
             className={textareaClass}
@@ -47,6 +49,7 @@ function NodeEditor({
         )}
         {node.type === "heading" && (
           <input
+            aria-label="Heading text"
             value={node.text ?? ""}
             onChange={(e) => onChange({ ...node, text: e.target.value })}
             className={inputClass}
@@ -54,6 +57,7 @@ function NodeEditor({
         )}
         {node.type === "list" && (
           <textarea
+            aria-label="List items"
             value={(node.items ?? []).join("\n")}
             onChange={(e) => onChange({ ...node, items: e.target.value.split("\n") })}
             placeholder="One item per line"
@@ -63,13 +67,15 @@ function NodeEditor({
         {node.type === "link" && (
           <div className="grid gap-2 sm:grid-cols-2">
             <input
-              value={node.text ?? ""}
+              aria-label="Link text"
+            value={node.text ?? ""}
               onChange={(e) => onChange({ ...node, text: e.target.value })}
               placeholder="Link text"
               className={inputClass}
             />
             <input
-              value={node.href ?? ""}
+              aria-label="Link address"
+            value={node.href ?? ""}
               onChange={(e) => onChange({ ...node, href: e.target.value })}
               placeholder="https://…"
               className={inputClass}
