@@ -6,6 +6,8 @@
     "packages/*"
   ],
   "scripts": {
+    "env:lock": "node scripts/env-vault.mjs lock",
+    "env:unlock": "node scripts/env-vault.mjs unlock",
     "dev:web": "npm run dev --workspace apps/web",
     "dev:api": "npm run dev --workspace apps/api",
     "build": "npm run build --workspace packages/shared && npm run build --workspace apps/api && npm run build --workspace apps/web",

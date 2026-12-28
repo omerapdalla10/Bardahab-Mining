@@ -28,6 +28,10 @@ Sign in at `/admin`. Each page has its own entry in the menu: change the text, p
 
 Wording that is not part of a section is listed in `packages/shared/src/page-fields.ts`. To make a new text editable, add it there and read it in the component.
 
+## Secrets
+
+`.env` files are never committed. To keep an encrypted copy, run `npm run env:lock` and store `env.vault` somewhere safe, away from this computer. `npm run env:unlock` restores the files. The password cannot be recovered.
+
 ## Before going live
 
 1. Set the API values in `apps/api/.env.example` in the host's protected settings, with new random secrets and `NODE_ENV=production`.
