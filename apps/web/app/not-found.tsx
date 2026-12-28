@@ -1,5 +1,4 @@
 import { LangProvider } from "@/components/i18n";
-import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { getDictionary, getLang } from "@/lib/content/api";
 import Link from "next/link";
 import { getSiteContent, siteText } from "@/lib/content/site";
@@ -20,9 +19,6 @@ export default async function NotFound() {
   return (
     <LangProvider lang={lang} dictionary={dictionary}>
     <div className="site" lang={lang}>
-      <nav aria-label="Language" className="border-b border-gold/15 px-4 py-2 sm:px-6 lg:px-8">
-        <LanguageSwitch />
-      </nav>
       <Header currentSlug="__none__" site={site} />
       <main className="bg-graphite py-24 text-center">
         <Container>

@@ -30,7 +30,7 @@ Wording that is not part of a section is listed in `packages/shared/src/page-fie
 
 ## Languages
 
-Visitors choose English or Somali with the button at the top left. Somali wording is in `apps/web/lib/i18n/so.ts`; staff correct or add it on the **Translations** screen. Have a native speaker review it, the legal pages most of all.
+Visitors choose English or Somali with the button at the top right of the header. Somali wording is in `apps/web/lib/i18n/so.ts`; staff correct or add it on the **Translations** screen. Have a native speaker review it, the legal pages most of all.
 
 ## Secrets
 

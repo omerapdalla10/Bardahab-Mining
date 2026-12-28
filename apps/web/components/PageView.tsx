@@ -1,5 +1,4 @@
 import { LangProvider, T } from "./i18n";
-import { LanguageSwitch } from "./layout/LanguageSwitch";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { pageText, type Page } from "@bardahab/shared";
 import { getContactSettings, getDictionary, getLang } from "@/lib/content/api";
@@ -59,9 +58,6 @@ export async function PageView({
       >
         <T>Skip to content</T>
       </a>
-      <nav aria-label="Language" className="border-b border-gold/15 px-4 py-2 sm:px-6 lg:px-8">
-        <LanguageSwitch />
-      </nav>
       <Header currentSlug={page.slug} site={site} />
       <main id="main">
         {children ??
