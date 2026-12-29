@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { AREA_LABELS, AREAS_OF_INTEREST, INQUIRY_STATUSES, type InquiryStatus } from "@bardahab/shared";
 import { apiFetch } from "@/lib/admin/api";
@@ -28,6 +29,7 @@ interface InquiryRow {
 
 export default function InquiriesPage() {
   const user = useCurrentUser();
+  const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState<InquiryStatus | "">("");
   const [area, setArea] = useState<(typeof AREAS_OF_INTEREST)[number] | "">("");
   const [search, setSearch] = useState(() =>
@@ -57,7 +59,7 @@ export default function InquiriesPage() {
   }
 
   useEffect(() => {
-    load();
+    load().finally(() => setLoaded(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, area]);
 
@@ -90,6 +92,8 @@ export default function InquiriesPage() {
   }
 
   const isAdmin = user && user.role === "administrator";
+
+  if (!loaded) return <AdminSkeleton kind="table" />;
 
   return (
     <div>

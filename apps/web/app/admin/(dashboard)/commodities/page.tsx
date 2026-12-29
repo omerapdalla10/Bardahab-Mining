@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "@/lib/admin/api";
 
@@ -13,6 +14,7 @@ interface CommodityRow {
 }
 
 export default function CommoditiesPage() {
+  const [loaded, setLoaded] = useState(false);
   const [commodities, setCommodities] = useState<CommodityRow[]>([]);
   const [newSlug, setNewSlug] = useState("");
   const [newCategory, setNewCategory] = useState("");
@@ -25,7 +27,7 @@ export default function CommoditiesPage() {
   }
 
   useEffect(() => {
-    load();
+    load().finally(() => setLoaded(true));
   }, []);
 
   async function updateDraft(id: string, patch: { category?: string; specifications?: string }) {
@@ -73,6 +75,8 @@ export default function CommoditiesPage() {
       setError(err instanceof ApiError ? err.message : "Something went wrong.");
     }
   }
+
+  if (!loaded) return <AdminSkeleton kind="table" />;
 
   return (
     <div>

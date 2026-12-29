@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton, shapeForAdminPath } from "./AdminSkeleton";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -86,8 +87,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (user === undefined) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-ivory">
-        <p className="text-graphite">Loading…</p>
+      <div className="min-h-screen bg-[#f4f6fa] md:flex">
+        <div aria-hidden="true" className="hidden w-64 shrink-0 bg-graphite md:block" />
+        <div className="min-w-0 flex-1 p-4 sm:p-8">
+          <AdminSkeleton kind={shapeForAdminPath(pathname)} />
+        </div>
       </div>
     );
   }

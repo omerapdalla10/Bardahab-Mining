@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -203,7 +204,7 @@ export default function AdminDashboardPage() {
       <div className="grid items-start gap-6 xl:grid-cols-3">
         {handles && (
           <section className="admin-card min-w-0 p-6 xl:col-span-2">
-            {inquiries ? <InquiryChart received={real.map((i) => new Date(i.receivedAt))} /> : <p>Loading inquiries…</p>}
+            {inquiries ? <InquiryChart received={real.map((i) => new Date(i.receivedAt))} /> : <AdminSkeleton kind="chart" label="Loading inquiries" />}
           </section>
         )}
 

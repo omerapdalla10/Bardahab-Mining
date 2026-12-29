@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { ROLE_LABELS, STAFF_ROLES, type StaffRole } from "@bardahab/shared";
 import { apiFetch, ApiError } from "@/lib/admin/api";
@@ -14,6 +15,7 @@ interface UserRow {
 }
 
 export default function UsersPage() {
+  const [loaded, setLoaded] = useState(false);
   const [users, setUsers] = useState<UserRow[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,7 +29,7 @@ export default function UsersPage() {
   }
 
   useEffect(() => {
-    load();
+    load().finally(() => setLoaded(true));
   }, []);
 
   async function handleInvite(e: React.FormEvent) {
@@ -53,6 +55,8 @@ export default function UsersPage() {
     });
     load();
   }
+
+  if (!loaded) return <AdminSkeleton kind="table" />;
 
   return (
     <div>

@@ -1,3 +1,4 @@
+import { LoadingSwap } from "./LoadingSwap";
 import { LangProvider, T } from "./i18n";
 import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { pageText, type Page } from "@bardahab/shared";
@@ -59,24 +60,26 @@ export async function PageView({
         <T>Skip to content</T>
       </a>
       <Header currentSlug={page.slug} site={site} />
-      <main id="main">
-        {children ??
-          (Layout && page.sections[0]?.type === "richText" ? (
-            <Layout page={page} contactSettings={contactSettings} />
-          ) : (
-            <>
-              {!startsWithHero && <PageHeader title={t.text("banner.title") || page.menuLabel} />}
-              {page.sections.map((section, index) => (
-                <Fragment key={index}>
-                  <SectionRenderer section={section} contactSettings={contactSettings} page={page} />
-                  {/* Home page only: the price strip sits right under the hero. */}
-                  {page.slug === "" && section.type === "hero" && <MarketSnapshot text={t} />}
-                </Fragment>
-              ))}
-              {page.slug === "" && <HomeSections text={t} />}
-            </>
-          ))}
-      </main>
+      <LoadingSwap>
+        <main id="main">
+          {children ??
+            (Layout && page.sections[0]?.type === "richText" ? (
+              <Layout page={page} contactSettings={contactSettings} />
+            ) : (
+              <>
+                {!startsWithHero && <PageHeader title={t.text("banner.title") || page.menuLabel} />}
+                {page.sections.map((section, index) => (
+                  <Fragment key={index}>
+                    <SectionRenderer section={section} contactSettings={contactSettings} page={page} />
+                    {/* Home page only: the price strip sits right under the hero. */}
+                    {page.slug === "" && section.type === "hero" && <MarketSnapshot text={t} />}
+                  </Fragment>
+                ))}
+                {page.slug === "" && <HomeSections text={t} />}
+              </>
+            ))}
+        </main>
+      </LoadingSwap>
       <Footer contactSettings={contactSettings} site={site} />
     </div>
     </LangProvider>

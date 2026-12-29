@@ -249,3 +249,17 @@ for (const width of [320, 1280]) {
     }
   });
 }
+
+test("loading shapes show while the next page is fetched", async ({ page }) => {
+  await page.goto("/");
+  // Holds back the next page long enough to see what is shown meanwhile.
+  await page.route("**/about*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await page.getByRole("contentinfo").getByRole("link", { name: "About Us" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Loading" })).toBeVisible();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Loading" })).toHaveCount(0);
+});

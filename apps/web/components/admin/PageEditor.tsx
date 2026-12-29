@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "./AdminSkeleton";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PAGE_FIELDS, type Page, type PageContentValues, type PageSection } from "@bardahab/shared";
@@ -97,7 +98,7 @@ export function PageEditor({ slug, part }: { slug: string; part?: string }) {
     };
   }, [dirty]);
 
-  if (!doc) return message ? <p role="alert">{message.text}</p> : <p>Loading…</p>;
+  if (!doc) return message ? <p role="alert">{message.text}</p> : <AdminSkeleton kind="editor" />;
 
   const patch = (next: Partial<Draft>) => setDoc((prev) => (prev ? { ...prev, draft: { ...prev.draft, ...next } } : prev));
   const sections = doc.draft.sections;
