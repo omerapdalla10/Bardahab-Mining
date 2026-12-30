@@ -317,6 +317,7 @@ export const SOMALI: Record<string, string> = {
   "Mineral assay laboratory": "Shaybaadhka tijaabada macdanta",
   "Container logistics": "Gaadiidka kontiinarrada",
   "Skip to content": "U bood nuxurka",
+  Loading: "Waa la soo rarayaa",
   "Switch light or dark mode": "Beddel iftiinka ama mugdiga",
   "Open menu": "Fur menu-ga",
   "Close menu": "Xir menu-ga",

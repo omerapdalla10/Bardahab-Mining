@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/admin/api";
 
@@ -12,11 +13,14 @@ interface ActivityRow {
 }
 
 export default function ActivityPage() {
+  const [loaded, setLoaded] = useState(false);
   const [entries, setEntries] = useState<ActivityRow[]>([]);
 
   useEffect(() => {
-    apiFetch<{ entries: ActivityRow[] }>("/admin/activity?pageSize=100").then((r) => setEntries(r.entries));
+    apiFetch<{ entries: ActivityRow[] }>("/admin/activity?pageSize=100").then((r) => setEntries(r.entries)).finally(() => setLoaded(true));
   }, []);
+
+  if (!loaded) return <AdminSkeleton kind="table" />;
 
   return (
     <div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { AREA_LABELS, AREAS_OF_INTEREST, type AreaOfInterest } from "@bardahab/shared";
 import { apiFetch, ApiError } from "@/lib/admin/api";
@@ -25,7 +26,7 @@ export default function SettingsPage() {
     apiFetch<{ settings: SettingsDoc }>("/admin/settings").then((r) => setSettings(r.settings));
   }, []);
 
-  if (!settings) return <p>Loading…</p>;
+  if (!settings) return <AdminSkeleton kind="form" />;
 
   async function save() {
     if (!settings) return;

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { AREA_LABELS, PAGE_FIELDS, type ListRow, type PageContentValues, type PageSection } from "@bardahab/shared";
 import { apiFetch, ApiError } from "@/lib/admin/api";
@@ -101,7 +102,7 @@ export default function TranslationsPage() {
     setBusy(false);
   }
 
-  if (!sentences) return message ? <p role="alert">{message.text}</p> : <p>Loading…</p>;
+  if (!sentences) return message ? <p role="alert">{message.text}</p> : <AdminSkeleton kind="rows" />;
 
   const missing = sentences.filter((s) => !somali(s)).length;
   const query = search.trim().toLowerCase();

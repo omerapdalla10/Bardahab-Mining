@@ -91,6 +91,40 @@ html {
   }
 }
 
+/* Loading placeholders. */
+.skeleton-block {
+  background-color: #cccccc;
+}
+
+.skeleton-line {
+  background-color: #e3e3e3;
+}
+
+/* Only the shapes pulse, so the coloured bands behind them stay solid. */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block,
+  .skeleton-line {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* On navy, and on the dark website look, the same greys would glare. */
+.site .skeleton-dark .skeleton-block,
+:root:not([data-theme="light"]) .site .skeleton-page .skeleton-block {
+  background-color: rgb(245 243 237 / 0.18);
+}
+
+.site .skeleton-dark .skeleton-line,
+:root:not([data-theme="light"]) .site .skeleton-page .skeleton-line {
+  background-color: rgb(245 243 237 / 0.1);
+}
+
 /* Staff area building blocks, so every admin screen looks the same. */
 @layer components {
   .admin-title {

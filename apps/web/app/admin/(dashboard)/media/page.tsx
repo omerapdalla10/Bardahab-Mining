@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch, ApiError } from "@/lib/admin/api";
 
@@ -14,6 +15,7 @@ interface MediaRow {
 }
 
 export default function MediaPage() {
+  const [loaded, setLoaded] = useState(false);
   const [media, setMedia] = useState<MediaRow[]>([]);
   const [altText, setAltText] = useState("");
   const [title, setTitle] = useState("");
@@ -27,7 +29,7 @@ export default function MediaPage() {
   }
 
   useEffect(() => {
-    load();
+    load().finally(() => setLoaded(true));
   }, []);
 
   async function handleUpload(e: React.FormEvent) {
@@ -62,6 +64,8 @@ export default function MediaPage() {
     await apiFetch(`/admin/media/${id}`, { method: "DELETE" });
     load();
   }
+
+  if (!loaded) return <AdminSkeleton kind="media" />;
 
   return (
     <div>

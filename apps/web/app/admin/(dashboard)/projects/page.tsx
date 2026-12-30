@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminSkeleton } from "@/components/admin/AdminSkeleton";
 import { useEffect, useState } from "react";
 import { apiFetch, ApiError } from "@/lib/admin/api";
 import { MediaPicker } from "@/components/admin/MediaPicker";
@@ -30,6 +31,7 @@ const INPUT = "w-full admin-field";
 
 export default function ProjectsPage() {
   const user = useCurrentUser();
+  const [loaded, setLoaded] = useState(false);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
   const [images, setImages] = useState<Image[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
@@ -41,7 +43,7 @@ export default function ProjectsPage() {
   }
 
   useEffect(() => {
-    load();
+    load().finally(() => setLoaded(true));
     apiFetch<{ media: Image[] }>("/admin/media").then((r) => setImages(r.media.filter((m) => m.kind === "image")));
   }, []);
 
@@ -71,6 +73,8 @@ export default function ProjectsPage() {
       reset();
     }, "Draft saved. Publish it to show it on the Operations page.");
   }
+
+  if (!loaded) return <AdminSkeleton kind="table" />;
 
   return (
     <div className="max-w-2xl">
